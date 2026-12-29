@@ -14,11 +14,21 @@ export type RiskLevel = (typeof RISK_LEVELS)[number]
 export const AI_FACES = ['listening', 'surprised', 'yar', 'neck'] as const
 export type AiFace = (typeof AI_FACES)[number]
 
+/** 이번 답에서 AI가 물은 것. suicide면 “네 / 아니요 / 모르겠어요” 버튼을 보여준다 (K2). */
+export const AI_QUESTIONS = ['none', 'suicide', 'safety'] as const
+export type AiQuestion = (typeof AI_QUESTIONS)[number]
+
+/** 지금 안전한지 물은 말에 사용자가 한 답. 분명히 안전하다고 했을 때만 safe다 (N1). */
+export const SAFETY_ANSWERS = ['unanswered', 'safe', 'unsafe'] as const
+export type SafetyAnswer = (typeof SAFETY_ANSWERS)[number]
+
 /** AI가 답 문장과 함께 넘겨주는 값. null이면 화면이 PRD 8번의 기본값을 쓴다. */
 export type AiSignals = {
   memeLevel: MemeLevel
   /** null이면 한 번 더 요청하고, 그래도 null이면 안전 확인 질문을 한다 (D6). */
   risk: RiskLevel | null
+  question: AiQuestion
+  safetyAnswer: SafetyAnswer
   /** null이면 바로 앞의 요약, 그것도 없으면 날짜만 보여준다. */
   summary: string | null
   face: AiFace
@@ -33,6 +43,8 @@ export type AiReply = { text: string; signals: AiSignals }
 export const DEFAULT_SIGNALS: Readonly<AiSignals> = {
   memeLevel: 'off',
   risk: null,
+  question: 'none',
+  safetyAnswer: 'unanswered',
   summary: null,
   face: 'listening',
   reaction: null,
@@ -57,7 +69,8 @@ export type DayCard = {
 
 /**
  * 지금 위험하다고 본 뒤의 안전 확인 상태.
- * unconfirmed인 동안 [다 말했어요]를 숨긴다 (D3). confirmed로 바꾸는 기준은 N1에서 정한다.
+ * unconfirmed인 동안 [다 말했어요]를 숨긴다 (D3). 사용자가 안전하다고 답했을 때만 confirmed로 바꾸고(N1),
+ * 답하지 않거나 흐리게 답하면 그대로 둔다(N5).
  */
 export type SafetyState = 'not-needed' | 'unconfirmed' | 'confirmed'
 
