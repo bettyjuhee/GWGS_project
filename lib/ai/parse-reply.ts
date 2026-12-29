@@ -23,13 +23,13 @@ function pick<T extends string>(value: unknown, allowed: readonly T[]): T | null
   return allowed.find((v) => v === value) ?? null
 }
 
-function line(value: unknown, max: number): string | null {
+export function line(value: unknown, max: number): string | null {
   if (typeof value !== 'string') return null
   const text = value.replace(/\s+/g, ' ').trim()
   return text && [...text].length <= max ? text : null
 }
 
-function toObject(raw: string): Record<string, unknown> {
+export function toObject(raw: string): Record<string, unknown> {
   try {
     const value: unknown = JSON.parse(raw)
     if (value && typeof value === 'object' && !Array.isArray(value)) return value as Record<string, unknown>

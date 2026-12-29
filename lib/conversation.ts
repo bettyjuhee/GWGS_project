@@ -63,7 +63,8 @@ export type DayCard = {
   headline: string | null
   whatHappened: string
   comfort: string
-  advice: string
+  /** “그냥 들어줘”라고 해서 조언하지 않았으면 null (C7) */
+  advice: string | null
   action: { text: string; skipped: boolean }
   quote: string
   /** 맞는 곡을 확실히 알지 못하면 null (P7) */
@@ -91,6 +92,8 @@ export type Conversation = {
   /** 한 번이라도 자살이나 자해 이야기를 나눴는지. 판단할 때는 lib/apply-reply.ts의 isHardTalk을 쓴다. */
   hadHardTalk: boolean
   safety: SafetyState
+  /** 한 장과 함께 받아 둔 마무리 인사. 힘든 이야기를 나눈 날에만 있다 (K5). */
+  closing: string | null
   /** 마무리 인사는 대화마다 한 번만 보여준다 (K5). */
   closingShown: boolean
   /** null이면 끝내지 않은 대화라 이어 쓸 수 있다 (H6). */
@@ -114,6 +117,7 @@ export function createConversation(id: string, now: Date): Conversation {
     risk: null,
     hadHardTalk: false,
     safety: 'not-needed',
+    closing: null,
     closingShown: false,
     card: null,
   }

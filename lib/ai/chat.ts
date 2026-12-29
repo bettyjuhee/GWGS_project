@@ -14,17 +14,16 @@ const MAX_TURNS = 200
 const MAX_TEXT = 5_000
 
 export function toChatRequest(c: Conversation): ChatRequest {
-  return {
-    memeLevel: c.memeLevel,
-    safety: c.safety,
-    turns: c.turns.map(({ from, text }) => ({ from, text })),
-  }
+  return { memeLevel: c.memeLevel, safety: c.safety, turns: toTurns(c) }
+}
+
+export function toTurns(c: Conversation): ChatRequest['turns'] {
+  return c.turns.map(({ from, text }) => ({ from, text }))
 }
 
 /** 모양이 틀리면 null */
-export function readChatRequest(value: unknown): ChatRequest | null {
-  if (!value || typeof value !== 'object') return null
-  const { turns, memeLevel, safety } = value as Record<string, unknown>
+export function readTurns(value: unknown): ChatRequest['turns'] | null {
+  const { turns } = (value ?? {}) as Record<string, unknown>
   if (!Array.isArray(turns) || turns.length === 0 || turns.length > MAX_TURNS) return null
 
   const clean: ChatRequest['turns'] = []
@@ -34,23 +33,33 @@ export function readChatRequest(value: unknown): ChatRequest | null {
     if (typeof text !== 'string' || !text.trim() || text.length > MAX_TEXT) return null
     clean.push({ from, text })
   }
-  if (clean.at(-1)?.from !== 'me') return null
+  return clean
+}
 
+export function readState(value: unknown): Pick<ChatRequest, 'memeLevel' | 'safety'> | null {
+  const { memeLevel, safety } = (value ?? {}) as Record<string, unknown>
   const meme = MEME_LEVELS.find((v) => v === memeLevel) ?? null
   if (meme === null && memeLevel !== null) return null
   const safetyState = SAFETY_STATES.find((v) => v === safety)
   if (!safetyState) return null
 
-  return { turns: clean, memeLevel: meme, safety: safetyState }
+  return { memeLevel: meme, safety: safetyState }
+}
+
+/** 답을 받으려면 사용자의 글로 끝나야 한다. 모양이 틀리면 null */
+export function readChatRequest(value: unknown): ChatRequest | null {
+  const turns = readTurns(value)
+  const state = readState(value)
+  return turns?.at(-1)?.from === 'me' && state ? { turns, ...state } : null
 }
 
 /** 대화 전체를 글 하나로 보낸다 (T3). JSON으로 묶어 사용자가 AI의 말을 흉내 내도 구분되게 한다. */
-function toInput(turns: ChatRequest['turns']): string {
+export function toInput(guide: string, turns: ChatRequest['turns']): string {
   const list = turns.map(({ from, text }) => ({ 말한_사람: from === 'me' ? '사용자' : 'AI', 글: text }))
-  return `지금까지의 대화다. 맨 마지막 사용자의 글에 답한다.\n${JSON.stringify(list)}`
+  return `${guide}\n${JSON.stringify(list)}`
 }
 
 export function askCounselor(config: GeminiConfig, { turns, ...state }: ChatRequest): Promise<AiReply> {
-  const request = { system: buildCounselPrompt(state), input: toInput(turns), schema: REPLY_SCHEMA }
+  const request = { system: buildCounselPrompt(state), input: toInput('지금까지의 대화다. 맨 마지막 사용자의 글에 답한다.', turns), schema: REPLY_SCHEMA }
   return requestReply(() => generateJson(config, request))
 }
