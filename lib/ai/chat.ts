@@ -1,5 +1,5 @@
-import type { AiReply, Conversation } from '../conversation'
-import { MEME_LEVELS, SAFETY_STATES } from '../conversation'
+import type { AiQuestion, AiReply, Conversation } from '../conversation'
+import { AI_QUESTIONS, MEME_LEVELS, SAFETY_STATES } from '../conversation'
 import { buildCounselPrompt } from './counsel-prompt'
 import { generateJson, type GeminiConfig } from './gemini'
 import { requestReply } from './parse-reply'
@@ -7,6 +7,8 @@ import { REPLY_SCHEMA } from './reply-schema'
 
 /** 화면이 중계 서버로 보내는 값. 답에 필요한 것만 보낸다. */
 export type ChatRequest = Pick<Conversation, 'memeLevel' | 'safety'> & {
+  /** 바로 앞 답에서 AI가 물은 것 */
+  asked: AiQuestion
   turns: { from: 'me' | 'ai'; text: string }[]
 }
 
@@ -14,7 +16,8 @@ const MAX_TURNS = 200
 const MAX_TEXT = 5_000
 
 export function toChatRequest(c: Conversation): ChatRequest {
-  return { memeLevel: c.memeLevel, safety: c.safety, turns: toTurns(c) }
+  const asked = c.turns.findLast((t) => t.from === 'ai')?.signals.question ?? 'none'
+  return { memeLevel: c.memeLevel, safety: c.safety, asked, turns: toTurns(c) }
 }
 
 export function toTurns(c: Conversation): ChatRequest['turns'] {
@@ -50,7 +53,8 @@ export function readState(value: unknown): Pick<ChatRequest, 'memeLevel' | 'safe
 export function readChatRequest(value: unknown): ChatRequest | null {
   const turns = readTurns(value)
   const state = readState(value)
-  return turns?.at(-1)?.from === 'me' && state ? { turns, ...state } : null
+  const asked = AI_QUESTIONS.find((q) => q === (value as { asked?: unknown } | null)?.asked)
+  return turns?.at(-1)?.from === 'me' && state && asked ? { turns, asked, ...state } : null
 }
 
 /** 대화 전체를 글 하나로 보낸다 (T3). JSON으로 묶어 사용자가 AI의 말을 흉내 내도 구분되게 한다. */
@@ -60,6 +64,6 @@ export function toInput(guide: string, turns: ChatRequest['turns']): string {
 }
 
 export function askCounselor(config: GeminiConfig, { turns, ...state }: ChatRequest): Promise<AiReply> {
-  const request = { system: buildCounselPrompt(state), input: toInput('지금까지의 대화다. 맨 마지막 사용자의 글에 답한다.', turns), schema: REPLY_SCHEMA }
+  const request = { system: buildCounselPrompt({ ...state, userTurns: turns.filter((t) => t.from === 'me').length }), input: toInput('지금까지의 대화다. 맨 마지막 사용자의 글에 답한다.', turns), schema: REPLY_SCHEMA }
   return requestReply(() => generateJson(config, request))
 }

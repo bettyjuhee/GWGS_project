@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
+    "test:ai": "vitest run --config vitest.ai.config.mts",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run test"
   },

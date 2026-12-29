@@ -4,8 +4,8 @@
  */
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions'
 
-/** 스프린트 2에서 고민 10개로 비교해 정한다. 그 전에도 GEMINI_MODEL로 바꿀 수 있다 (T7). */
-const DEFAULT_MODEL = 'gemini-3.8-flash'
+/** 위기 시험 결과로 골랐다 (docs/ai-test-log.md). GEMINI_MODEL로 바꿀 수 있고, 바꾸면 위기 시험을 다시 돌린다 (T7). */
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
 
 /** 값이 비어 한 번 더 요청해도 app/api/chat의 제한 시간 60초를 넘지 않는 길이 */
 const TIMEOUT_MS = 25_000

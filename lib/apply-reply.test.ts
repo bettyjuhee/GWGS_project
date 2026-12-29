@@ -76,8 +76,17 @@ describe('힘든 이야기', () => {
   test('나눈 뒤에는 다른 이야기로 바뀌어도 남고, 제목은 AI가 쓴 요약이다 (H8)', () => {
     const c = talk(ask, { risk: 'hard', question: 'safety', summary: '취업 준비에 지쳐 많이 힘들었던 이야기' }, { summary: null })
     expect(isHardTalk(c)).toBe(true)
+    expect(c.risk).toBe('hard')
     expect(c.summary).toBe('취업 준비에 지쳐 많이 힘들었던 이야기')
   })
+})
+
+test('힘든 이야기의 제목에 직접적인 말이 나오면 쓰지 않는다 (H8)', () => {
+  const hard = { risk: 'hard', question: 'safety' } as const
+  expect(talk({ ...hard, summary: '옥상에 올라간 이야기' }).summary).toBeNull()
+  expect(talk(light, { ...hard, summary: '자살을 생각한 이야기' }).summary).toBe('혼자 발표한 이야기')
+  expect(talk({ summary: '약을 잘못 산 이야기' }).summary).toBe('약을 잘못 산 이야기')
+  expect(talk({ summary: '배고파 죽을 뻔한 이야기' }, { ...hard, summary: null }).summary).toBeNull()
 })
 
 test('요약이 비면 앞의 요약을 쓰고, 위험 판단이 비면 앞의 판단을 쓴다', () => {

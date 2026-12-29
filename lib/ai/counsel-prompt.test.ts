@@ -44,6 +44,21 @@ describe('대화 상태', () => {
     expect(prompt).toContain('이미 off다')
   })
 
+  test('바로 앞에서 무엇을 물었는지 알린다', () => {
+    const after = (asked: 'suicide' | 'safety') => buildCounselPrompt({ memeLevel: 'off', safety: 'not-needed', asked })
+    expect(after('suicide')).toContain('바로 앞에서 자살을 생각하는지 물었다')
+    expect(after('safety')).toContain('바로 앞에서 지금 안전한지 물었다')
+    expect(base).not.toContain('바로 앞에서')
+  })
+
+  test('여러 번 들은 뒤에는 조언할 때라고 알리고, 안전을 묻는 중에는 알리지 않는다 (C6)', () => {
+    const at = (userTurns: number, asked: 'none' | 'safety' = 'none') =>
+      buildCounselPrompt({ memeLevel: 'mild', safety: 'not-needed', asked, userTurns })
+    expect(at(3)).toContain('구체적인 조언 하나')
+    expect(at(2)).not.toContain('구체적인 조언 하나')
+    expect(at(3, 'safety')).not.toContain('구체적인 조언 하나')
+  })
+
   test('안전을 확인한 뒤에도 새 위험 신호를 보라고 알린다', () => {
     expect(buildCounselPrompt({ memeLevel: 'off', safety: 'confirmed' })).toContain('다시 danger로')
   })

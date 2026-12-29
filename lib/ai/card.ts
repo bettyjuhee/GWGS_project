@@ -7,7 +7,7 @@ import { findSong, type SongPick } from './find-song'
 import { generateJson, GeminiError, type GeminiConfig } from './gemini'
 import { line, toObject } from './parse-reply'
 
-export type CardRequest = ChatRequest & { hardTalk: boolean }
+export type CardRequest = Omit<ChatRequest, 'asked'> & { hardTalk: boolean }
 
 /** closing은 자살이나 자해 이야기를 나눈 날에만 있다 (D1). */
 export type CardResult = { card: DayCard; closing: string | null }
