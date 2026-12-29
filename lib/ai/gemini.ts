@@ -10,6 +10,9 @@ const DEFAULT_MODEL = 'gemini-3.8-flash'
 /** 값이 비어 한 번 더 요청해도 app/api/chat의 제한 시간 60초를 넘지 않는 길이 */
 const TIMEOUT_MS = 25_000
 
+/** 무료 모델은 붐비면 503을 자주 보낸다. 잠시 뒤 한 번만 다시 보낸다. */
+const BUSY_RETRY_MS = 1_000
+
 export type GeminiConfig = { apiKey: string; model: string }
 
 /** 키가 없으면 null */
@@ -54,7 +57,22 @@ function readErrorCode(body: unknown): string | null {
 }
 
 /** AI가 쓴 JSON 글자를 돌려준다. 내용이 맞는지는 parse-reply가 확인한다. */
-export async function generateJson(config: GeminiConfig, { system, input, schema }: GeminiRequest): Promise<string> {
+export async function generateJson(config: GeminiConfig, request: GeminiRequest): Promise<string> {
+  const signal = AbortSignal.timeout(TIMEOUT_MS)
+  try {
+    return await callGemini(config, request, signal)
+  } catch (error) {
+    if (!(error instanceof GeminiError) || error.status !== 503) throw error
+    await new Promise((resolve) => setTimeout(resolve, BUSY_RETRY_MS))
+    return callGemini(config, request, signal)
+  }
+}
+
+async function callGemini(
+  config: GeminiConfig,
+  { system, input, schema }: GeminiRequest,
+  signal: AbortSignal,
+): Promise<string> {
   let status: number | null = null
   let body: InteractionBody | null = null
   try {
@@ -69,7 +87,7 @@ export async function generateJson(config: GeminiConfig, { system, input, schema
         input,
         response_format: { type: 'text', mime_type: 'application/json', schema },
       }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal,
     })
     status = response.status
     body = await response.json()

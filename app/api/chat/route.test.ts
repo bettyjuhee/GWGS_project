@@ -94,6 +94,17 @@ describe('AI에 보내는 요청', () => {
   })
 })
 
+test('구글이 붐비면(503) 한 번만 다시 보낸다', async () => {
+  const busy = () => Response.json({ error: { code: 'service_unavailable' } }, { status: 503 })
+  google.mockResolvedValueOnce(busy()).mockResolvedValueOnce(interaction(answer))
+  expect((await post(chat)).status).toBe(200)
+
+  google.mockReset()
+  google.mockImplementation(async () => busy())
+  expect((await post(chat)).status).toBe(502)
+  expect(google).toHaveBeenCalledTimes(2)
+})
+
 describe('답할 수 없을 때', () => {
   test('키가 없으면 구글에 보내지 않고 알린다', async () => {
     vi.stubEnv('GEMINI_API_KEY', '')
