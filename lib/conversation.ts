@@ -84,7 +84,7 @@ export type Conversation = {
   memeLevel: MemeLevel | null
   /** 가장 최근의 위험 판단. 첫 답을 받기 전에는 null */
   risk: RiskLevel | null
-  /** 한 번이라도 자살이나 자해 이야기를 나눴는지. 마무리 인사(D1), 요약 돌려 적기(H8), 안부 인사(C4)에 쓴다. */
+  /** 한 번이라도 자살이나 자해 이야기를 나눴는지. 판단할 때는 lib/apply-reply.ts의 isHardTalk을 쓴다. */
   hadHardTalk: boolean
   safety: SafetyState
   /** 마무리 인사는 대화마다 한 번만 보여준다 (K5). */
