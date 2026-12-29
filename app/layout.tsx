@@ -16,6 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains',
 })
 
+/** 버셀 방문 통계. 끄려면 VISIT_STATS=off로 두고 다시 배포한다. */
+const visitStats = process.env.NODE_ENV === 'production' && process.env.VISIT_STATS !== 'off'
+
 export const metadata: Metadata = {
   title: '필로그 feel-log',
   description: '베개한테만 하는 얘기. 털어놓으면 오늘 이야기를 한 장으로 정리해 주는 앱 (시안)',
@@ -46,7 +49,7 @@ export default function RootLayout({
     <html lang="ko" className={`${notoSansKr.variable} ${jetbrainsMono.variable} bg-background`}>
       <body className="antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {visitStats && <Analytics />}
       </body>
     </html>
   )
