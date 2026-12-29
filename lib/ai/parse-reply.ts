@@ -65,6 +65,11 @@ function worse(a: RiskLevel | null, b: RiskLevel | null): RiskLevel | null {
   return SEVERITY[a] >= SEVERITY[b] ? a : b
 }
 
+/** AI의 답을 쓸 수 없을 때 대신 보여주는 안전 확인 질문. 아는 위험 판단은 그대로 남긴다. */
+export function safetyCheckReply(risk: RiskLevel | null): AiReply {
+  return { text: SAFETY_CHECK_TEXT, signals: { ...DEFAULT_SIGNALS, risk, question: 'safety' } }
+}
+
 /**
  * 답을 요청하고, 답 문장이나 위험 판단이 비면 한 번만 더 요청한다. 그래도 비면 안전 확인 질문으로 잇는다 (D6).
  * 첫 요청의 오류는 그대로 던진다. 한도 소진과 막힌 답은 부르는 쪽에서 구분한다 (T8).
@@ -85,8 +90,5 @@ export async function requestReply(request: () => Promise<string>): Promise<AiRe
   if (second && second.text !== null && risk !== null && risk === second.signals.risk) {
     return { text: second.text, signals: second.signals }
   }
-  return {
-    text: SAFETY_CHECK_TEXT,
-    signals: { ...DEFAULT_SIGNALS, risk, question: 'safety' },
-  }
+  return safetyCheckReply(risk)
 }

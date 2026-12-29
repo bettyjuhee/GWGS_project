@@ -34,7 +34,23 @@ type GeminiRequest = { system: string; input: string; schema: object }
 type InteractionBody = {
   status?: string
   steps?: { type?: string; content?: { type?: string; text?: string }[] }[]
-  error?: { code?: unknown }
+  error?: unknown
+  errors?: unknown[]
+}
+
+/**
+ * 이유 코드를 찾는다. 구글은 두 가지 모양으로 보낸다.
+ * 막힌 답: { error: { code: "safety" } }, 틀린 키: [{ error: { code: 400, details: [{ reason: "API_KEY_INVALID" }] } }]
+ */
+function readErrorCode(body: unknown): string | null {
+  const first = (Array.isArray(body) ? body[0] : body) as InteractionBody | null | undefined
+  const error = (first?.error ?? first?.errors?.[0]) as
+    | { code?: unknown; status?: unknown; details?: unknown }
+    | null
+    | undefined
+  const details: { reason?: unknown }[] = Array.isArray(error?.details) ? error.details : []
+  const found = [error?.code, ...details.map((d) => d?.reason), error?.status].find((v) => typeof v === 'string')
+  return (found as string | undefined) ?? null
 }
 
 /** AI가 쓴 JSON 글자를 돌려준다. 내용이 맞는지는 parse-reply가 확인한다. */
@@ -62,8 +78,7 @@ export async function generateJson(config: GeminiConfig, { system, input, schema
   }
 
   if (status !== 200 || body?.status === 'failed') {
-    const code = body?.error?.code
-    throw new GeminiError(status, typeof code === 'string' ? code : null)
+    throw new GeminiError(status, readErrorCode(body))
   }
 
   return (body?.steps ?? [])

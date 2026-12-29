@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { POST } from '@/app/api/chat/route'
 import { toChatRequest } from '@/lib/ai/chat'
+import { SAFETY_CHECK_TEXT } from '@/lib/ai/parse-reply'
+import { applyReply } from '@/lib/apply-reply'
 import { createConversation } from '@/lib/conversation'
 
 const answer = {
@@ -52,7 +54,7 @@ describe('AI에 보내는 요청', () => {
     const response = await post(chat)
     const { text, ...signals } = answer
     expect(response.status).toBe(200)
-    expect(await response.json()).toEqual({ reply: { text, signals } })
+    expect(await response.json()).toEqual({ reply: { text, signals }, blocked: false })
   })
 
   test('구글에 보관하지 않게 하고, 키는 주소가 아닌 헤더에 넣는다', async () => {
@@ -115,14 +117,49 @@ describe('답할 수 없을 때', () => {
   })
 
   test.each([
-    ['구글 오류', () => Response.json({ error: { code: 'safety', message: '비밀 고민' } }, { status: 400 })],
-    ['JSON이 아닌 오류', () => new Response('<html>', { status: 503 })],
-    ['연결 끊김', () => Promise.reject(new TypeError('비밀 고민'))],
-  ])('%s: 대화 내용 없이 오류만 돌려준다', async (_, result) => {
+    ['한도 소진', 429, 'limit', () => Response.json({ error: { code: 'quota_exceeded', message: '비밀 고민' } }, { status: 429 })],
+    [
+      '틀린 키 (실제로 받은 모양)',
+      503,
+      'not-configured',
+      () =>
+        Response.json(
+          [{ error: { code: 400, status: 'INVALID_ARGUMENT', details: [{ reason: 'API_KEY_INVALID' }] } }],
+          { status: 400 },
+        ),
+    ],
+    ['JSON이 아닌 오류', 502, 'unavailable', () => new Response('<html>', { status: 503 })],
+    ['빈 오류', 502, 'unavailable', () => Response.json(null, { status: 500 })],
+    ['연결 끊김', 502, 'unavailable', () => Promise.reject(new TypeError('비밀 고민'))],
+  ])('%s: 대화 내용 없이 이유만 돌려준다 (T8)', async (_, status, error, result) => {
     google.mockImplementation(async () => result())
     const response = await post(chat)
-    expect(response.status).toBe(502)
-    expect(await response.text()).toBe('{"error":"ai-error"}')
+    expect(response.status).toBe(status)
+    expect(await response.text()).toBe(JSON.stringify({ error }))
+  })
+})
+
+describe('AI가 답을 막았을 때 (K7)', () => {
+  const blocked = [
+    ['HTTP 400', () => Response.json({ error: { code: 'safety', message: '비밀 고민' } }, { status: 400 })],
+    ['실패로 끝난 답', () => Response.json({ status: 'failed', errors: [{ code: 'prohibited_content' }] })],
+  ] as const
+
+  test.each(blocked)('%s: 오류 대신 안전 확인 질문을 한다', async (_, result) => {
+    google.mockImplementation(async () => result())
+    const response = await post(chat)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      blocked: true,
+      reply: { text: SAFETY_CHECK_TEXT, signals: { question: 'safety', memeLevel: 'off' } },
+    })
+  })
+
+  test('위험하던 대화가 막혀도 위험 상태가 풀리지 않는다', async () => {
+    google.mockImplementation(async () => blocked[0][1]())
+    const { reply } = await (await post(chat)).json()
+    const before = { ...createConversation('c1', new Date()), risk: 'danger', safety: 'unconfirmed' } as const
+    expect(applyReply(before, 'a1', reply)).toMatchObject({ risk: 'danger', safety: 'unconfirmed', memeLevel: 'off' })
   })
 })
 
