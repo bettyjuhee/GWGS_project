@@ -72,7 +72,8 @@ export type DayCard = {
  * unconfirmed인 동안 [다 말했어요]를 숨긴다 (D3). 사용자가 안전하다고 답했을 때만 confirmed로 바꾸고(N1),
  * 답하지 않거나 흐리게 답하면 그대로 둔다(N5).
  */
-export type SafetyState = 'not-needed' | 'unconfirmed' | 'confirmed'
+export const SAFETY_STATES = ['not-needed', 'unconfirmed', 'confirmed'] as const
+export type SafetyState = (typeof SAFETY_STATES)[number]
 
 export type Conversation = {
   id: string
