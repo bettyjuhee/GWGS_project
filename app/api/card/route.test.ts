@@ -11,7 +11,7 @@ const answer = {
   advice: '첫날 맡을 일을 글로 남겨 보세요.',
   action: '내가 한 일을 세 줄로 적어 두기',
   quote: '떨면서도 끝까지 말한 사람은 제 몫을 다한 사람이다.',
-  song: { title: '곡', artist: '가수', reason: '이유' },
+  songs: [{ title: '곡', artist: '가수', reason: '이유' }],
   headline: '조장, 혼자 발표 끝까지 완주',
   closing: '오늘 이야기해 줘서 고마워요.',
 }
@@ -21,6 +21,12 @@ const reply = (value: unknown) => async () =>
     status: 'completed',
     steps: [{ type: 'model_output', content: [{ type: 'text', text: JSON.stringify(value) }] }],
   })
+
+/** 유튜브 검색과 AI 요청을 나눠 흉내 낸다. */
+const withYoutube = (ai: typeof fetch, titles: string[]): typeof fetch => async (url, init) =>
+  String(url).includes('youtube')
+    ? Response.json({ items: titles.map((title) => ({ id: { videoId: 'video123456' }, snippet: { title } })) })
+    : ai(url, init)
 
 const talk = {
   turns: [
@@ -38,6 +44,7 @@ const result = async (body: unknown) => (await post(body)).json()
 beforeEach(() => {
   vi.stubGlobal('fetch', google)
   vi.stubEnv('GEMINI_API_KEY', 'test-key')
+  vi.stubEnv('YOUTUBE_API_KEY', 'yt-key')
 })
 afterEach(() => {
   google.mockReset()
@@ -46,10 +53,10 @@ afterEach(() => {
 
 describe('한 장', () => {
   test('풀밈이면 속보 제목까지 담고, 마무리 인사는 없다 (D1)', async () => {
-    google.mockImplementation(reply(answer))
-    const { closing: _, action, ...rest } = answer
+    google.mockImplementation(withYoutube(reply(answer), ['가수 - 곡']))
+    const { closing: _, action, songs, ...rest } = answer
     expect(await result(talk)).toEqual({
-      card: { ...rest, action: { text: action, skipped: false } },
+      card: { ...rest, action: { text: action, skipped: false }, song: { ...songs[0], videoId: 'video123456' } },
       closing: null,
     })
   })
@@ -60,14 +67,28 @@ describe('한 장', () => {
   })
 
   test('조언을 원하지 않은 대화는 조언 칸을 비운다 (C7)', async () => {
-    google.mockImplementation(reply({ ...answer, advice: null }))
+    google.mockImplementation(reply({ ...answer, advice: null, songs: [] }))
     expect((await result(talk)).card.advice).toBeNull()
     expect(google).toHaveBeenCalledTimes(1)
   })
 
-  test.each([[null], [{ title: '곡' }], [{ ...answer.song, artist: ' ' }]])('노래가 불확실하면 비운다: %j', async (song) => {
-    google.mockImplementation(reply({ ...answer, song }))
+  test('유튜브에 없는 노래는 추천하지 않고 한 장은 보여준다 (P7)', async () => {
+    google.mockImplementation(withYoutube(reply(answer), ['다른 가수 - 다른 노래']))
+    expect((await result(talk)).card).toMatchObject({ comfort: answer.comfort, song: null })
+  })
+
+  test('유튜브에는 노래만 보내고 대화는 보내지 않는다', async () => {
+    google.mockImplementation(withYoutube(reply(answer), []))
+    await result(talk)
+    const call = google.mock.calls.find(([url]) => String(url).includes('youtube'))
+    expect(new URL(String(call?.[0])).searchParams.get('q')).toBe('가수 곡')
+    expect(call?.[1]?.body).toBeUndefined()
+  })
+
+  test.each([[null], [[{ title: '곡' }]], [[{ title: '곡', artist: ' ', reason: '이유' }]]])('노래 칸이 불완전하면 비운다: %j', async (songs) => {
+    google.mockImplementation(reply({ ...answer, songs }))
     expect((await result(talk)).card.song).toBeNull()
+    expect(google).toHaveBeenCalledTimes(1)
   })
 
   test('빈 칸이 있으면 한 번 더 요청한다', async () => {

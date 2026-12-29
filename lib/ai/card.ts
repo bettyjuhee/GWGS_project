@@ -1,8 +1,9 @@
 import { DEFAULT_CLOSING } from '../closing'
-import type { Conversation, DayCard, Song } from '../conversation'
+import type { Conversation, DayCard } from '../conversation'
 import { isHardTalk } from '../apply-reply'
 import { buildCardPrompt } from './card-prompt'
 import { readState, readTurns, toInput, toTurns, type ChatRequest } from './chat'
+import { findSong, type SongPick } from './find-song'
 import { generateJson, GeminiError, type GeminiConfig } from './gemini'
 import { line, toObject } from './parse-reply'
 
@@ -31,25 +32,38 @@ const properties = {
   advice: { type: ['string', 'null'] },
   action: text,
   quote: text,
-  song: {
-    type: ['object', 'null'],
-    properties: { title: text, artist: text, reason: text },
-    required: ['title', 'artist', 'reason'],
+  songs: {
+    type: 'array',
+    items: {
+      type: 'object',
+      properties: { title: text, artist: text, reason: text },
+      required: ['title', 'artist', 'reason'],
+    },
   },
   headline: { type: ['string', 'null'] },
   closing: { type: ['string', 'null'] },
 }
 export const CARD_SCHEMA = { type: 'object', properties, required: Object.keys(properties) }
 
-function readSong(value: unknown): Song | null {
-  if (!value || typeof value !== 'object') return null
-  const v = value as Record<string, unknown>
-  const [title, artist, reason] = [line(v.title, 80), line(v.artist, 80), line(v.reason, 200)]
-  return title && artist && reason ? { title, artist, reason } : null
+const MAX_SONG_PICKS = 3
+
+function readSongPicks(value: unknown): SongPick[] {
+  if (!Array.isArray(value)) return []
+  return value.slice(0, MAX_SONG_PICKS).flatMap((item) => {
+    const v = (item ?? {}) as Record<string, unknown>
+    const [title, artist, reason] = [line(v.title, 80), line(v.artist, 80), line(v.reason, 200)]
+    return title && artist && reason ? [{ title, artist, reason }] : []
+  })
 }
 
+/** 노래는 아직 확인하지 않은 후보로 따로 돌려준다. */
+type ParsedCard = CardResult & { songPicks: SongPick[] }
+
 /** 꼭 있어야 하는 칸이 비면 null. 노래와 제목은 비어도 된다. */
-export function parseCard(raw: string, { memeLevel, hardTalk }: Pick<CardRequest, 'memeLevel' | 'hardTalk'>): CardResult | null {
+export function parseCard(
+  raw: string,
+  { memeLevel, hardTalk }: Pick<CardRequest, 'memeLevel' | 'hardTalk'>,
+): ParsedCard | null {
   const v = toObject(raw)
   const whatHappened = line(v.whatHappened, 600)
   const comfort = line(v.comfort, 600)
@@ -67,8 +81,9 @@ export function parseCard(raw: string, { memeLevel, hardTalk }: Pick<CardRequest
       advice,
       action: { text: action, skipped: false },
       quote,
-      song: readSong(v.song),
+      song: null,
     },
+    songPicks: readSongPicks(v.songs),
     closing: hardTalk ? (line(v.closing, 800) ?? DEFAULT_CLOSING) : null,
   }
 }
@@ -81,8 +96,11 @@ export async function writeCard(config: GeminiConfig, request: CardRequest): Pro
     schema: CARD_SCHEMA,
   }
   for (let attempt = 0; attempt < 2; attempt++) {
-    const result = parseCard(await generateJson(config, body), request)
-    if (result) return result
+    const parsed = parseCard(await generateJson(config, body), request)
+    if (parsed) {
+      const { card, closing, songPicks } = parsed
+      return { card: { ...card, song: await findSong(songPicks) }, closing }
+    }
   }
   throw new GeminiError(200, 'empty')
 }

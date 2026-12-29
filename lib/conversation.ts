@@ -55,8 +55,8 @@ export type UserTurn = { id: string; from: 'me'; text: string }
 export type AiTurn = { id: string; from: 'ai' } & AiReply
 export type Turn = UserTurn | AiTurn
 
-/** AI가 고른 노래 (P7). 듣는 링크는 lib/song-links.ts가 만든다. */
-export type Song = { title: string; artist: string; reason: string }
+/** AI가 고르고 유튜브에서 있는 것을 확인한 노래 (P7). 듣는 링크는 lib/song-links.ts가 만든다. */
+export type Song = { title: string; artist: string; reason: string; videoId: string }
 
 export type DayCard = {
   /** null이면 날짜 제목 (P1, D7) */
@@ -67,7 +67,7 @@ export type DayCard = {
   advice: string | null
   action: { text: string; skipped: boolean }
   quote: string
-  /** 맞는 곡을 확실히 알지 못하면 null (P7) */
+  /** 들을 수 있는 것을 확인한 곡이 없으면 null (P7) */
   song: Song | null
 }
 
