@@ -1,8 +1,5 @@
 import type { AiReply, Conversation, RiskLevel, SafetyState } from './conversation'
 
-/** 힘든 이야기의 목록용 요약. AI가 쓴 말 대신 항상 이 문장을 써서 내용이 드러나지 않게 한다 (H8). */
-export const HARD_TALK_SUMMARY = '마음이 많이 힘들었던 날'
-
 /** 자살이나 자해 이야기를 나눈 대화인지. 물음에 답하지 않고 끝낸 대화도 넣는다. */
 export function isHardTalk(c: Pick<Conversation, 'hadHardTalk' | 'risk'>): boolean {
   return c.hadHardTalk || c.risk === 'hard' || c.risk === 'danger'
@@ -47,7 +44,7 @@ export function applyReply(c: Conversation, id: string, reply: AiReply): Convers
         },
       },
     ],
-    summary: isHardTalk({ hadHardTalk, risk }) ? HARD_TALK_SUMMARY : (signals.summary ?? c.summary),
+    summary: signals.summary ?? c.summary,
     memeLevel,
     risk,
     hadHardTalk,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { applyReply, HARD_TALK_SUMMARY, isHardTalk } from '@/lib/apply-reply'
+import { applyReply, isHardTalk } from '@/lib/apply-reply'
 import { createConversation, DEFAULT_SIGNALS, type AiSignals } from '@/lib/conversation'
 
 /** AI 답을 차례로 적용한 대화 */
@@ -73,10 +73,10 @@ describe('힘든 이야기', () => {
     expect(isHardTalk(talk(ask))).toBe(true)
   })
 
-  test('나눈 뒤에는 다른 이야기로 바뀌어도 남고, 요약은 돌려 적는다 (H8)', () => {
-    const c = talk(ask, { risk: 'hard', question: 'safety', summary: '죽고 싶다는 이야기' }, light)
+  test('나눈 뒤에는 다른 이야기로 바뀌어도 남고, 제목은 AI가 쓴 요약이다 (H8)', () => {
+    const c = talk(ask, { risk: 'hard', question: 'safety', summary: '취업 준비에 지쳐 많이 힘들었던 이야기' }, { summary: null })
     expect(isHardTalk(c)).toBe(true)
-    expect(c.summary).toBe(HARD_TALK_SUMMARY)
+    expect(c.summary).toBe('취업 준비에 지쳐 많이 힘들었던 이야기')
   })
 })
 
