@@ -28,4 +28,5 @@ npm run dev            # http://localhost:3000
 - [화면기획서](docs/feel-log-screen-spec.md): 화면과 문구
 - [스프린트 계획](docs/feel-log-sprint-plan.md): 순서와 진행 상황
 - [디자인](docs/exdesign.md): 색, 글자, 모양
+- [디자인 개선 계획](docs/feel-log-design-plan.md): 화면을 고치는 순서와 완료 기준
 - [AI 시험 기록](docs/ai-test-log.md)

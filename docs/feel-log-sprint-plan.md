@@ -2,7 +2,7 @@
 
 2026년 12월 29일 · juhee
 
-[MVP PRD](feel-log-mvp-prd.md)의 기능을 일곱 스프린트(0\~6)로 나눠 차례대로 만든다. 무엇을 만들지는 PRD를, 화면 모양과 문구는 [화면기획서](feel-log-screen-spec.md)를 따른다. 이 문서는 순서, 작업, 끝났다고 보는 기준만 다룬다.
+[MVP PRD](feel-log-mvp-prd.md)의 기능을 일곱 스프린트(0\~6)로 나눠 차례대로 만든다. 무엇을 만들지는 PRD를, 화면 모양과 문구는 [화면기획서](feel-log-screen-spec.md)를 따른다. 이 문서는 순서, 작업, 끝났다고 보는 기준만 다룬다. 화면을 다듬는 순서는 [디자인 개선 계획](feel-log-design-plan.md)에 있다.
 
 ## **1\. 한눈에 보기**
 
