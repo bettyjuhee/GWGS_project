@@ -1,0 +1,30 @@
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:#e9eeec}
+.b-board{padding:0 32px 80px;color:#191f28}
+.b-top{position:sticky;top:0;z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:0 -32px;padding:14px 32px;background:#fff;border-bottom:1px solid #d3ebe2}
+.b-top h1{font-size:18px;font-weight:800;margin-right:auto}
+.b-top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;font-weight:500}
+.b-top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.b-size{display:flex;border:1px solid #7ccdb2;border-radius:12px;overflow:hidden}
+.b-size button{min-height:40px;padding:0 14px;font-size:14px;cursor:pointer;background:#fff}
+.b-size button[aria-pressed=true]{background:#a3e4cd;font-weight:700}
+.b-board>section{padding-top:44px}
+.b-board>section>h2{font-size:24px;font-weight:700;letter-spacing:-.3px}
+.b-desc{margin:4px 0 20px;color:#4e5967}
+.b-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.b-colors li{display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:10px 12px 12px;font-size:13px;line-height:1.5}
+.b-colors i{height:56px;border-radius:8px;border:1px solid #0001;margin-bottom:8px}
+.b-colors code{font-size:12px;color:#4e5967}.b-colors span{color:#4e5967}
+.b-base{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.b-type,.b-parts{border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.b-type{background:#fff}.b-type small{color:#4e5967;font-size:12px}
+.b-row{display:flex;flex-wrap:wrap;gap:8px}.b-note{font-size:14px;color:#4e5967}
+.b-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px;padding:20px;border-radius:16px;background:#f1fbf7}
+.b-faces li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}.b-faces svg{width:130px}
+.b-phones{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 24px}
+.b-figure{zoom:var(--zoom);margin:0}
+.b-figure figcaption{font-size:calc(14px/var(--zoom));font-weight:700;margin-bottom:8px}
+.b-phone{position:relative;transform:translateZ(0);display:flex;flex-direction:column;width:375px;min-height:760px;border-radius:28px;overflow:hidden;border:1px solid #c9d6d1}
+.b-screen{display:flex;flex:1;flex-direction:column}
+.b-phone .sticky{position:static}
+@media(max-width:600px){.b-board{padding:0 16px 60px}.b-top{margin:0 -16px;padding:12px 16px;position:static}}
