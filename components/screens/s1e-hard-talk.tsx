@@ -28,7 +28,7 @@ export function S1EHardTalk({
         {extra.length === 0 ? (
           <div role="group" aria-label="답 고르기" className="flex flex-wrap gap-2 pl-1">
             {hardTalkChoices.map((c) => (
-              <PillButton key={c} variant="outline" onClick={() => onChoice(c)}>
+              <PillButton key={c} variant="outline" className="rounded-full" onClick={() => onChoice(c)}>
                 {c}
               </PillButton>
             ))}

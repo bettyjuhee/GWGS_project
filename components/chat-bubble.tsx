@@ -12,8 +12,8 @@ export function ChatBubble({ from, children }: { from: 'me' | 'ai'; children: Re
     <div className={cn('flex', mine ? 'justify-end' : 'justify-start')}>
       <p
         className={cn(
-          'max-w-[85%] rounded-[18px] px-4 py-3 text-base leading-relaxed text-foreground',
-          mine ? 'rounded-br-[4px] bg-mine' : 'rounded-bl-[4px] bg-soft',
+          'max-w-[85%] rounded-bubble px-4 py-3 text-base leading-relaxed text-foreground',
+          mine ? 'rounded-br-[4px] bg-mine' : 'rounded-bl-[4px] border border-divider bg-surface',
         )}
       >
         <span className="sr-only">{mine ? '나: ' : '필로: '}</span>
@@ -28,7 +28,7 @@ export function ReadingBubble() {
   const text = memeLevel === 'off' ? '. . .' : `${memeCopy.reading} . . .`
   return (
     <div className="flex justify-start" role="status">
-      <p className="rounded-[18px] rounded-bl-[4px] bg-soft px-4 py-3 text-base leading-relaxed text-muted-foreground">
+      <p className="rounded-bubble rounded-bl-[4px] border border-divider bg-surface px-4 py-3 text-base leading-relaxed text-muted-foreground">
         {memeLevel === 'off' && <span className="sr-only">답을 기다리는 중</span>}
         {text}
       </p>

@@ -190,7 +190,7 @@ export function FeelLogApp() {
           className="pointer-events-none fixed bottom-28 left-1/2 z-50 w-[calc(100%-32px)] max-w-[398px] -translate-x-1/2"
         >
           {toast && (
-            <p className="screen-in rounded-[14px] bg-call px-4 py-3 text-base leading-relaxed text-call-foreground">
+            <p className="screen-in rounded-button bg-call px-4 py-3 text-base leading-relaxed text-call-foreground">
               {toast}
             </p>
           )}

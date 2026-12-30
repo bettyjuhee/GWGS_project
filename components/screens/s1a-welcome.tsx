@@ -23,10 +23,10 @@ export function S1AWelcome({
   return (
     <>
       <main className="flex flex-1 flex-col gap-6 px-4 py-4">
-        <p className="rounded-[14px] bg-soft px-4 py-3 text-base leading-relaxed text-muted-foreground">{notice}</p>
+        <p className="rounded-card border border-divider bg-surface px-4 py-3 text-base leading-relaxed text-muted-foreground">{notice}</p>
         <div className="flex flex-1 flex-col items-center justify-center gap-4 py-6 text-center">
           <Pillow face="listening" />
-          <h2 className="text-balance text-2xl font-bold leading-snug text-foreground">
+          <h2 className="text-balance text-2xl font-bold leading-snug tracking-[-0.3px] text-foreground">
             베개한테만 하는 얘기 있잖아요
           </h2>
           {memeLevel !== 'off' && (

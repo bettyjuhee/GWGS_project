@@ -30,7 +30,7 @@ export function HelpSheet({ open, onClose }: { open: boolean; onClose: () => voi
       role="dialog"
       aria-modal="true"
       aria-labelledby="help-title"
-      className="screen-in fixed inset-y-0 left-1/2 z-40 flex w-full max-w-[430px] -translate-x-1/2 flex-col overflow-y-auto bg-background text-foreground"
+      className="screen-in fixed inset-y-0 left-1/2 z-40 flex w-full max-w-[430px] -translate-x-1/2 flex-col overflow-y-auto bg-surface text-foreground"
     >
       <div className="flex min-h-14 items-center justify-between bg-band px-4">
         <h2 id="help-title" className="text-lg font-bold text-foreground">

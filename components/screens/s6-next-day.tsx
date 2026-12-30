@@ -25,7 +25,7 @@ export function S6NextDay({
     <>
       <main className="flex flex-1 flex-col gap-3 pb-4" aria-live="polite">
         {memeLevel !== 'off' && (
-          <div className="flex flex-col items-center gap-3 bg-sticker px-4 py-6">
+          <div className="flex flex-col items-center gap-3 bg-band px-4 py-6">
             <pre aria-hidden="true" className="font-mono text-base leading-tight text-foreground">
               {memeCopy.s6.sun}
             </pre>

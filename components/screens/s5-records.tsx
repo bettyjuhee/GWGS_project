@@ -33,7 +33,7 @@ export function S5Records({ onNextDay }: { onNextDay: () => void }) {
         {entries.map((e) => (
           <li
             key={e.date}
-            className={cn('flex flex-col gap-1 rounded-[14px] px-4 py-4', e.isNew ? 'bg-band' : 'bg-soft')}
+            className={cn('flex flex-col gap-1 rounded-card border px-4 py-4', e.isNew ? 'border-transparent bg-mine' : 'border-divider bg-surface')}
           >
             <span className="text-sm font-medium text-muted-foreground">{e.date}</span>
             <span className="text-lg font-bold leading-snug text-foreground">{e.title}</span>

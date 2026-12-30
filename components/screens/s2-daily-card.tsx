@@ -11,8 +11,8 @@ import { useFeelLog } from '../feel-log-context'
 
 function Card({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section className={cn('flex flex-col gap-2 rounded-[14px] bg-soft px-4 py-4', className)}>
-      <h3 className="text-sm font-bold text-muted-foreground">{title}</h3>
+    <section className={cn('flex flex-col gap-2 rounded-card border border-divider bg-surface px-4 py-4', className)}>
+      <h3 className="text-sm font-bold text-label">{title}</h3>
       {children}
     </section>
   )
@@ -39,9 +39,9 @@ export function S2DailyCard({
           <h2 className="text-2xl font-bold leading-snug text-foreground">{todayDate.long}, 오늘의 한 장</h2>
         </div>
       ) : (
-        <div className="flex flex-col gap-1 bg-sticker px-4 pt-5 pb-6">
-          <span className="text-sm font-bold text-foreground">{card.headline.tag}</span>
-          <h2 className="text-balance text-[32px] font-black leading-tight tracking-tight text-foreground">
+        <div className="flex flex-col gap-2 bg-mine px-4 pt-5 pb-6">
+          <span className="self-start rounded-sticker bg-sticker px-2 py-0.5 text-sm font-bold text-foreground">{card.headline.tag}</span>
+          <h2 className="text-balance text-[30px] font-extrabold leading-[1.3] tracking-[-0.3px] text-foreground">
             {card.headline.title}
           </h2>
         </div>
@@ -74,8 +74,8 @@ export function S2DailyCard({
             </MemeSticker>
           </div>
         </Card>
-        <section className="relative flex flex-col gap-3 rounded-[14px] bg-band px-4 pt-4 pb-5">
-          <h3 className="text-sm font-bold text-muted-foreground">글귀</h3>
+        <section className="relative flex flex-col gap-3 rounded-card bg-mine px-4 pt-4 pb-5">
+          <h3 className="text-sm font-bold text-label">글귀</h3>
           <blockquote className="text-pretty text-xl font-bold leading-relaxed text-foreground">
             {card.quote}
           </blockquote>

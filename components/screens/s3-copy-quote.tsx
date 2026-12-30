@@ -36,7 +36,7 @@ export function S3CopyQuote({ onRecords }: { onRecords: () => void }) {
         <MemeSticker>{memeCopy.s3.sticker}</MemeSticker>
       </div>
 
-      <div className="grid rounded-[14px] bg-soft">
+      <div className="grid rounded-card border border-divider bg-surface">
         <p aria-hidden="true" className={`${textStyle} col-start-1 row-start-1`}>
           <span className="text-foreground">{quote.slice(0, typed.length)}</span>
           <span className="text-foreground/30">{quote.slice(typed.length)}</span>
@@ -50,7 +50,7 @@ export function S3CopyQuote({ onRecords }: { onRecords: () => void }) {
           onChange={(e) => setTyped(e.target.value)}
           autoComplete="off"
           spellCheck={false}
-          className={`${textStyle} col-start-1 row-start-1 h-full min-h-32 w-full resize-none bg-transparent text-transparent caret-foreground outline-none focus-visible:ring-2 focus-visible:ring-btn-line rounded-[14px]`}
+          className={`${textStyle} col-start-1 row-start-1 h-full min-h-32 w-full resize-none bg-transparent text-transparent caret-foreground outline-none focus-visible:ring-2 focus-visible:ring-btn-line rounded-card`}
         />
       </div>
 

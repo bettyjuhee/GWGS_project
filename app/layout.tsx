@@ -1,14 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { JetBrains_Mono, Noto_Sans_KR } from 'next/font/google'
+import { JetBrains_Mono } from 'next/font/google'
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
-
-const notoSansKr = Noto_Sans_KR({
-  subsets: ['latin'],
-  weight: ['400', '500', '700', '900'],
-  variable: '--font-noto',
-  preload: false,
-})
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -35,7 +29,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#CFF3E4',
+  themeColor: '#DDF6EC',
   width: 'device-width',
   initialScale: 1,
 }
@@ -46,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} ${jetbrainsMono.variable} bg-background`}>
+    <html lang="ko" className={`${jetbrainsMono.variable} bg-background`}>
       <body className="antialiased">
         {children}
         {visitStats && <Analytics />}

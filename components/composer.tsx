@@ -25,7 +25,7 @@ export function Composer({
   const empty = value.trim().length === 0
 
   return (
-    <div className="sticky bottom-0 z-10 flex flex-col gap-2 border-t border-divider bg-background px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+    <div className="sticky bottom-0 z-10 flex flex-col gap-2 border-t border-divider bg-surface px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
       <label htmlFor={id} className="sr-only">
         {placeholder}
       </label>
@@ -35,7 +35,7 @@ export function Composer({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-12 w-full resize-none rounded-[14px] bg-soft px-4 py-3 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-btn-line"
+        className="min-h-12 w-full resize-none rounded-button border border-divider bg-soft px-4 py-3 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-btn-line"
       />
       <div className="flex flex-wrap justify-end gap-2">
         {actions.map((a) => (
