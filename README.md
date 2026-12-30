@@ -4,7 +4,8 @@
 
 ## 지금 상태
 
-- 화면 시안은 예시 문장으로 움직인다. 아직 AI와 연결되어 있지 않다.
+- 화면은 예시 문장으로 움직인다. 무엇을 써도 정해진 답이 나오며, 위험한 말을 알아보지 못한다. AI를 연결하기 전에는 다른 사람에게 쓰게 하지 않는다.
+- 기록은 저장되지 않는다. 새로고침하면 사라진다.
 - AI 상담(`/api/chat`)과 한 장 만들기(`/api/card`) 서버는 만들어져 있다.
 - DB는 없다.
 
@@ -20,6 +21,7 @@ npm run dev            # http://localhost:3000
 | --- | --- |
 | `npm run check` | 타입 검사와 자동 시험 |
 | `npm run build` | 배포용 빌드 |
+| `npm run design:board` | 모든 화면을 펼친 `design-out/board.html`과 눌러 보는 `design-out/app.html` |
 | `npm run test:ai` | 실제 AI로 위기 대응과 상담 품질 시험 (요청 한도를 쓴다) |
 
 ## 문서

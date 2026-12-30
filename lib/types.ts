@@ -4,36 +4,24 @@ export type PillowFace = 'listening' | 'surprised' | 'yar' | 'neck' | 'reading' 
 
 export type ScreenId =
   | 's0'
+  | 's1-notice'
+  | 's1-date'
   | 's1a'
   | 's1b'
   | 's1c'
   | 's1d'
+  | 's1d-offline'
+  | 's1d-card'
   | 's1e'
   | 's1f'
+  | 's1f-safe'
   | 's2'
   | 's3'
   | 's4'
-  | 's5'
-  | 's6'
 
 export type ChatMessage =
   | { id: string; from: 'me' | 'ai'; text: string }
+  /** 앱이 건네는 안내 한 줄 */
+  | { id: string; from: 'note'; text: string }
   | { id: string; from: 'sticker'; text: string; dashed?: boolean }
-
-export type Headline = { tag: string; title: string }
-
-/** 나중에 AI 응답으로 채울 "오늘의 한 장" 데이터 */
-export type DailyCard = {
-  memeLevel: MemeLevel
-  pillowFace: PillowFace
-  reaction: string
-  headline: Headline
-  summary: string
-  comfort: string
-  advice: string
-  action: { text: string; note: string }
-  quote: string
-  song: { title: string; artist: string; reason: string; linkLabel: string }
-}
-
-export type RecordEntry = { id: string; date: string; headline: Headline; isNew?: boolean }
+  | { id: string; from: 'pillow'; face: PillowFace }

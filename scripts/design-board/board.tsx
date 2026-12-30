@@ -1,62 +1,29 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { FeelLogApp, type AppStart } from '@/components/feel-log-app'
 import { FeelLogContext } from '@/components/feel-log-context'
-import { HelpSheet } from '@/components/help-sheet'
 import { PillButton } from '@/components/pill-button'
 import { MemeSticker } from '@/components/meme-sticker'
 import { ChatBubble } from '@/components/chat-bubble'
 import { Pillow } from '@/components/pillow'
-import { TopBar } from '@/components/top-bar'
-import { S0Splash } from '@/components/screens/s0-splash'
-import { S1AWelcome } from '@/components/screens/s1a-welcome'
-import { S1BChat } from '@/components/screens/s1b-chat'
-import { S1CMaking } from '@/components/screens/s1c-making'
-import { S1DDrained } from '@/components/screens/s1d-drained'
-import { S1EHardTalk } from '@/components/screens/s1e-hard-talk'
-import { S1FSafety } from '@/components/screens/s1f-safety'
-import { S2DailyCard } from '@/components/screens/s2-daily-card'
-import { S3CopyQuote } from '@/components/screens/s3-copy-quote'
-import { S4Closing } from '@/components/screens/s4-closing'
-import { S5Records } from '@/components/screens/s5-records'
-import { S6NextDay } from '@/components/screens/s6-next-day'
-import { drainedDraft, hardTalk, screenDefaults } from '@/lib/sample-data'
+import { screenInfo } from '@/lib/sample-data'
 import type { MemeLevel, PillowFace, ScreenId } from '@/lib/types'
+import { greetingStart, hardGreetingStart, hardTrouble, longCard, manyRecords, startOf } from './starts'
 
 declare const __COLORS__: { name: string; hex: string; note: string }[]
 
-const no = () => {}
-const input = { draft: '', onDraft: no, onSend: no }
-
-const screens: Record<ScreenId, ReactNode> = {
-  s0: <S0Splash onStart={no} />,
-  s1a: <S1AWelcome {...input} sentText={null} />,
-  s1b: <S1BChat {...input} extra={[]} onDone={no} />,
-  s1c: <S1CMaking />,
-  s1d: <S1DDrained draft={drainedDraft} onDraft={no} onRetry={no} />,
-  s1e: <S1EHardTalk {...input} extra={[]} onDone={no} onChoice={no} />,
-  s1f: <S1FSafety {...input} before={[...hardTalk, { id: 'yes', from: 'me', text: '네' }]} extra={[]} />,
-  s2: <S2DailyCard actionSkipped={false} onToggleSkip={no} onCopy={no} onRecords={no} />,
-  s3: <S3CopyQuote onRecords={no} />,
-  s4: <S4Closing onRecords={no} />,
-  s5: <S5Records onNextDay={no} />,
-  s6: <S6NextDay {...input} extra={[]} />,
-}
-
 function Level({ level, children }: { level: MemeLevel; children: ReactNode }) {
-  return <FeelLogContext.Provider value={{ memeLevel: level, onCall: no }}>{children}</FeelLogContext.Provider>
+  return <FeelLogContext.Provider value={{ memeLevel: level, notify: () => {} }}>{children}</FeelLogContext.Provider>
 }
 
-function Phone({ id, level = 'full', name, done, help }: { id: ScreenId; level?: MemeLevel; name?: string; done?: boolean; help?: boolean }) {
+/** press: 그려진 뒤 대신 누를 버튼의 이름. 창을 연 모습이나 다 쓴 모습을 만든다. */
+function Phone({ id, start, level = 'full', name, press }: { id: ScreenId; start?: AppStart; level?: MemeLevel; name?: string; press?: string }) {
   return (
     <figure className="b-figure">
-      <figcaption>{name ?? screenDefaults[id].label}</figcaption>
-      <Level level={level}>
-        <div inert data-meme={level} data-done={done || undefined} className="b-phone bg-background text-foreground">
-          {id !== 's0' && <TopBar title={screenDefaults[id].title} onMenu={no} />}
-          <div className="b-screen">{screens[id]}</div>
-          {help && <HelpSheet open onClose={no} />}
-        </div>
-      </Level>
+      <figcaption>{name ?? screenInfo[id].label}</figcaption>
+      <div inert data-press={press} className="b-phone">
+        <FeelLogApp start={start ?? startOf(id, level)} />
+      </div>
     </figure>
   )
 }
@@ -75,12 +42,12 @@ const faces: [PillowFace, string][] = [
   ['listening', '듣는 중'], ['surprised', '놀람'], ['yar', '야르'], ['neck', '뒷목'], ['reading', '읽는 중'], ['drained', '방전'],
 ]
 const type: [string, string, React.CSSProperties][] = [
-  ['앱 이름 48 / 800', '필로그', { fontSize: 48, fontWeight: 800, lineHeight: 1.2, letterSpacing: -0.3 }],
   ['속보 제목 30 / 800', '조장, 혼자 발표 끝까지 완주', { fontSize: 30, fontWeight: 800, lineHeight: 1.3, letterSpacing: -0.3 }],
   ['화면 제목 24 / 700', '베개한테만 하는 얘기 있잖아요', { fontSize: 24, fontWeight: 700, lineHeight: 1.35, letterSpacing: -0.3 }],
   ['글귀 20 / 700', '이미 제 몫을 다한 사람이다.', { fontSize: 20, fontWeight: 700, lineHeight: 1.6 }],
+  ['위로 18 / 500', '억울했던 마음까지 말해 줘서 고마워요.', { fontSize: 18, fontWeight: 500, lineHeight: 1.6 }],
   ['본문 16 / 400', '떨리는 목소리로도 넷이 할 일을 끝까지 해냈어요.', { fontSize: 16, lineHeight: 1.6 }],
-  ['작은 제목 14 / 700', '내일 해볼 행동', { fontSize: 14, fontWeight: 700, lineHeight: 1.5, color: 'var(--fl-label)' }],
+  ['작은 제목 14 / 700', '해볼 행동', { fontSize: 14, fontWeight: 700, lineHeight: 1.5, color: 'var(--fl-label)' }],
 ]
 
 function Parts({ level }: { level: MemeLevel }) {
@@ -91,7 +58,7 @@ function Parts({ level }: { level: MemeLevel }) {
         <div className="b-row">
           <PillButton>주요 버튼</PillButton>
           <PillButton variant="outline">보조 버튼</PillButton>
-          <PillButton variant="call">시작 · 전화</PillButton>
+          <PillButton variant="call">전화</PillButton>
           <PillButton variant="outline" className="rounded-full">선택지</PillButton>
         </div>
         <ChatBubble from="ai">그 순간 제일 크게 든 마음은 뭐였어요?</ChatBubble>
@@ -107,10 +74,12 @@ const sizes = { 작게: 0.55, 보통: 0.8, 실제: 1 }
 function Board() {
   const [size, setSize] = useState<keyof typeof sizes>('보통')
   useEffect(() => {
-    // ‘다 썼어요’를 누른 뒤의 화면은 버튼을 대신 눌러 만든다.
-    document.querySelectorAll('[data-done]').forEach((p) =>
-      [...p.querySelectorAll('button')].find((b) => b.textContent === '다 썼어요')?.click(),
+    document.querySelectorAll<HTMLElement>('[data-press]').forEach((p) =>
+      [...p.querySelectorAll('button')]
+        .find((b) => (b.getAttribute('aria-label') ?? b.textContent)?.startsWith(p.dataset.press!))
+        ?.click(),
     )
+    window.scrollTo(0, 0)
   }, [])
 
   return (
@@ -147,26 +116,39 @@ function Board() {
         </Level>
       </Section>
 
-      <Section id="flow" title="2. 기본 흐름 (full)" desc="앱을 열고 이야기한 뒤 한 장을 받고, 다음 날 다시 오는 순서예요.">
+      <Section id="flow" title="2. 기본 흐름 (full)" desc="처음 여는 때부터 한 장을 받고, 다음에 다시 오는 순서예요.">
         <div className="b-phones">
-          <Phone id="s0" /><Phone id="s1a" /><Phone id="s1b" /><Phone id="s1c" /><Phone id="s2" />
-          <Phone id="s3" /><Phone id="s3" done name="S3 따라 쓰기 완료" /><Phone id="s5" /><Phone id="s6" />
-          <Phone id="s1d" />
+          <Phone id="s0" start={{ screen: 's0' }} name="S0 기록이 없을 때" />
+          <Phone id="s1-notice" /><Phone id="s1a" /><Phone id="s1b" /><Phone id="s1c" /><Phone id="s2" />
+          <Phone id="s2" start={longCard} name="S2 긴 제목, 조언과 노래가 없을 때" />
+          <Phone id="s3" /><Phone id="s3" press="다 썼어요" name="S3 따라 쓰기 완료" />
+          <Phone id="s0" name="S0 대화 목록" /><Phone id="s0" start={{ ...startOf('s0', 'full'), tab: 'cards' }} name="S0 오늘의 한 장" />
+          <Phone id="s0" press="전부 지우기" name="S0 지우기 전에 묻는 창" />
+          <Phone id="s0" start={manyRecords} name="S0 기록이 20개일 때" />
+          <Phone id="s1-date" /><Phone id="s1a" start={greetingStart('full')} name="S1-A3 시작 인사" />
+          <Phone id="s1d" /><Phone id="s1d-offline" /><Phone id="s1d-card" />
         </div>
       </Section>
 
       <Section id="hard" title="3. 힘든 이야기 흐름 (off)" desc="자살이나 자해 이야기가 나왔을 때예요. 색과 밈을 빼고 도움받을 곳을 보여줘요.">
         <div className="b-phones">
-          <Phone id="s1e" level="off" /><Phone id="s1f" level="off" /><Phone id="s4" level="off" />
-          <Phone id="s1a" level="off" help name="메뉴 도움받을 곳" />
+          <Phone id="s1e" level="off" />
+          <Phone id="s1f" level="off" /><Phone id="s1f-safe" level="off" /><Phone id="s4" level="off" />
+          <Phone id="s1a" start={hardGreetingStart} name="S1-A3 다시 왔을 때 인사" />
+          <Phone id="s1d" start={hardTrouble('s1d')} name="S1-D 힘든 이야기 중 한도 소진" />
+          <Phone id="s1d-card" start={hardTrouble('s1d-card')} name="S1-D 힘든 이야기의 한 장을 못 만듦" />
+          <Phone id="s1a" level="off" press="메뉴 열기" name="메뉴 도움받을 곳" />
         </div>
       </Section>
 
       <Section id="off" title="4. 같은 화면의 OFF 모습" desc="진로, 관계, 외로움, 이별 같은 이야기에서는 기본 화면이 이렇게 바뀌어요.">
         <div className="b-phones">
-          {(['s0', 's1a', 's1b', 's1c', 's2', 's3'] as const).map((id) => <Phone key={id} id={id} level="off" />)}
-          <Phone id="s3" level="off" done name="S3 따라 쓰기 완료" />
-          {(['s5', 's6', 's1d'] as const).map((id) => <Phone key={id} id={id} level="off" />)}
+          <Phone id="s0" level="off" name="S0 대화 목록" />
+          <Phone id="s0" start={{ ...startOf('s0', 'off'), tab: 'cards' }} name="S0 오늘의 한 장" />
+          <Phone id="s1a" start={greetingStart('off')} name="S1-A3 시작 인사" />
+          {(['s1b', 's1c', 's2', 's3'] as const).map((id) => <Phone key={id} id={id} level="off" />)}
+          <Phone id="s3" level="off" press="다 썼어요" name="S3 따라 쓰기 완료" />
+          {(['s1d', 's1d-offline', 's1d-card'] as const).map((id) => <Phone key={id} id={id} level="off" />)}
         </div>
       </Section>
     </div>

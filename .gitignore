@@ -32,3 +32,6 @@ next-env.d.ts
 
 # design mockups
 /design-out/
+
+# account recovery codes
+*recovery-codes*

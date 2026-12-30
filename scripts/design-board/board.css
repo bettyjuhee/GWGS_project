@@ -25,6 +25,7 @@ body{background:#e9eeec}
 .b-figure{zoom:var(--zoom);margin:0}
 .b-figure figcaption{font-size:calc(14px/var(--zoom));font-weight:700;margin-bottom:8px}
 .b-phone{position:relative;transform:translateZ(0);display:flex;flex-direction:column;width:375px;min-height:760px;border-radius:28px;overflow:hidden;border:1px solid #c9d6d1}
-.b-screen{display:flex;flex:1;flex-direction:column}
-.b-phone .sticky{position:static}
+.b-phone>div{flex:1;min-height:0}
 @media(max-width:600px){.b-board{padding:0 16px 60px}.b-top{margin:0 -16px;padding:12px 16px;position:static}}
+
+.b-phone .min-h-dvh{min-height:758px}

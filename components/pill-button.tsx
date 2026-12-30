@@ -2,14 +2,13 @@ import type { ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-type PillVariant = 'primary' | 'outline' | 'start' | 'call'
+type PillVariant = 'primary' | 'outline' | 'call'
 type PillStyle = { variant?: PillVariant; block?: boolean }
 
 const variantClass: Record<PillVariant, string> = {
   primary: 'bg-action text-foreground hover:bg-action/80',
   outline: 'border border-control bg-surface text-foreground hover:bg-soft',
-  /** 대화를 시작하는 버튼. 검은 버튼은 전화에만 쓴다. */
-  start: 'bg-label text-call-foreground hover:bg-label/90',
+  /** 검은 버튼은 전화에만 쓴다. */
   call: 'bg-call text-call-foreground hover:bg-call/90',
 }
 

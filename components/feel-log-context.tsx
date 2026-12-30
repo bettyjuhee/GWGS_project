@@ -5,12 +5,13 @@ import type { MemeLevel } from '@/lib/types'
 
 type FeelLogContextValue = {
   memeLevel: MemeLevel
-  onCall: (number: string) => void
+  /** 화면 아래에 잠깐 보이는 안내 */
+  notify: (text: string) => void
 }
 
 export const FeelLogContext = createContext<FeelLogContextValue>({
-  memeLevel: 'full',
-  onCall: () => {},
+  memeLevel: 'off',
+  notify: () => {},
 })
 
 export function useFeelLog() {
