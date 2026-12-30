@@ -4,7 +4,7 @@
  */
 import type { MemeLevel } from './types'
 
-export const MEME_LEVELS = ['full', 'mild', 'off'] as const satisfies readonly MemeLevel[]
+export const MEME_LEVELS = ['full', 'off'] as const satisfies readonly MemeLevel[]
 
 /** 없음, 힘든 이야기(자살이나 자해 이야기), 지금 위험. 이별이나 괴롭힘은 none이고 밈만 끈다 (D1). */
 export const RISK_LEVELS = ['none', 'hard', 'danger'] as const

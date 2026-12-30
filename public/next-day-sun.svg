@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 햇살 -->
+  <path d="M110 10V24M66 22L73 34M154 22L147 34M34 54L46 61M186 54L174 61" stroke="#E8C95A" stroke-width="5"/>
+  <!-- 해 -->
+  <path d="M62 104A48 48 0 0 1 158 104Z" fill="#FFEFA6" stroke="#E8C95A" stroke-width="3"/>
+  <g stroke="#191F28" stroke-width="4">
+    <path d="M86 84Q92 77 98 84M122 84Q128 77 134 84"/>
+    <path d="M103 91Q110 98 117 91"/>
+  </g>
+  <g fill="#F0C94A" opacity=".5">
+    <ellipse cx="80" cy="94" rx="6" ry="4"/>
+    <ellipse cx="140" cy="94" rx="6" ry="4"/>
+  </g>
+  <!-- 이불 언덕 -->
+  <path d="M8 130C8 112 30 101 52 106C68 94 92 96 104 106C122 95 148 95 162 106C186 99 212 112 212 130Z" fill="#fff" stroke="#7CCDB2" stroke-width="3"/>
+  <path d="M34 120Q46 114 58 118M92 118Q106 112 120 118M156 119Q170 114 184 119" stroke="#7CCDB2" stroke-width="2" stroke-dasharray="5 6"/>
+</svg>

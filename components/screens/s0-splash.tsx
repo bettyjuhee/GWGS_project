@@ -9,7 +9,7 @@ export function S0Splash({ onStart }: { onStart: () => void }) {
       <div className="flex flex-1 flex-col items-center justify-center gap-10 text-center">
         <div className="flex flex-col items-center gap-3">
           <div className="pillow-breathe">
-            <Pillow face="listening" size="lg" always className="bg-surface" />
+            <Pillow face="listening" size="lg" always white />
           </div>
           <div aria-hidden="true" className="pillow-shadow h-3 w-40 rounded-full bg-btn-line" />
         </div>

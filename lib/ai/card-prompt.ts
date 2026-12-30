@@ -47,7 +47,7 @@ export function buildCardPrompt({ memeLevel, hardTalk }: PromptState): string {
     memeLevel === 'full' && !hardTalk ? HEADLINE.on : HEADLINE.off,
     hardTalk ? CLOSING.on : CLOSING.off,
   ]
-  if (!hardTalk && memeLevel !== 'full' && memeLevel !== 'mild') {
+  if (!hardTalk && memeLevel !== 'full') {
     lines.push('- 이별이나 괴롭힘처럼 무거운 이야기일 수 있다. 노래는 차분한 곡으로 고른다.')
   }
   return `${BASE_PROMPT}\n\n# 이번 대화\n${lines.join('\n')}`

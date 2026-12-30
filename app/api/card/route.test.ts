@@ -61,7 +61,7 @@ describe('한 장', () => {
     })
   })
 
-  test.each(['mild', 'off', null])('밈 단계가 %s이면 날짜 제목을 쓴다 (D7)', async (memeLevel) => {
+  test.each(['off', null])('밈 단계가 %s이면 날짜 제목을 쓴다 (P1)', async (memeLevel) => {
     google.mockImplementation(reply(answer))
     expect((await result({ ...talk, memeLevel })).card.headline).toBeNull()
   })

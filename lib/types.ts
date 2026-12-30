@@ -1,4 +1,4 @@
-export type MemeLevel = 'full' | 'mild' | 'off'
+export type MemeLevel = 'full' | 'off'
 
 export type PillowFace = 'listening' | 'surprised' | 'yar' | 'neck' | 'reading' | 'drained'
 

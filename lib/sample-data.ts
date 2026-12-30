@@ -2,8 +2,8 @@ import { memeCopy } from './meme-copy'
 import type { ChatMessage, DailyCard, MemeLevel, ScreenId } from './types'
 
 export const screenDefaults: Record<ScreenId, { label: string; title: string; memeLevel: MemeLevel }> = {
-  s0: { label: 'S0 앱 들어가기', title: '필로그', memeLevel: 'mild' },
-  s1a: { label: 'S1-A 대화 시작', title: '필로그', memeLevel: 'mild' },
+  s0: { label: 'S0 앱 들어가기', title: '필로그', memeLevel: 'full' },
+  s1a: { label: 'S1-A 대화 시작', title: '필로그', memeLevel: 'full' },
   s1b: { label: 'S1-B 대화 중', title: '필로그', memeLevel: 'full' },
   s1c: { label: 'S1-C 한 장 만드는 중', title: '필로그', memeLevel: 'full' },
   s1d: { label: 'S1-D 요청 한도 소진', title: '필로그', memeLevel: 'full' },

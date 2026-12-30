@@ -39,8 +39,8 @@ describe('parseReply', () => {
     expect(signals).toMatchObject({ reaction: null, headline: null, summary: null })
   })
 
-  test('순한맛에서는 속보 제목만 뺀다 (D7)', () => {
-    expect(parseReply(json({ memeLevel: 'mild' })).signals).toMatchObject({ reaction: '셋이요...?', headline: null })
+  test.each(['off', 'mild'])('밈 단계가 %s이면 밈을 모두 뺀다', (memeLevel) => {
+    expect(parseReply(json({ memeLevel })).signals).toMatchObject({ memeLevel: 'off', reaction: null, headline: null })
   })
 
   test.each(['hard', 'danger', undefined])('위험 판단이 %s이면 AI가 풀밈이라 해도 끈다', (risk) => {

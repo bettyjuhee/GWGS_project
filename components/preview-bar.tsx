@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 export type PreviewTarget = ScreenId | 'help'
 
-const levels: MemeLevel[] = ['full', 'mild', 'off']
+const levels: MemeLevel[] = ['full', 'off']
 
 /** 시안 확인용 도구. 실제 앱에서는 이 컴포넌트만 지우면 된다. */
 export function PreviewBar({
@@ -24,7 +24,7 @@ export function PreviewBar({
     <div
       role="region"
       aria-label="시안 보기 도구"
-      className="relative z-50 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 bg-call px-3 py-2 font-sans text-sm text-call-foreground"
+      className="relative z-30 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 bg-call px-3 py-2 font-sans text-sm text-call-foreground"
     >
       <span className="font-bold">시안 보기</span>
       <label className="flex items-center gap-2">

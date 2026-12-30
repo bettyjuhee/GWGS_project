@@ -38,7 +38,6 @@ export const memeCopy = {
     ],
   },
   s6: {
-    sun: ['   \\  |  /', ' --  ( )  --', '   /  |  \\'].join('\n'),
     nextDay: '... 그리고 다음 날',
     sticker: '과제 아님. 제출 없음. 감점 없음.',
   },
