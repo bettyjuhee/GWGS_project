@@ -13,6 +13,7 @@ import { ConfirmDialog } from './confirm-dialog'
 import { FeelLogContext } from './feel-log-context'
 import { HelpSheet } from './help-sheet'
 import { PhoneShell } from './phone-shell'
+import { Intro } from './screens/intro'
 import { S0Home, type HomeTab } from './screens/s0-home'
 import { S1Date, S1Notice, S1Start } from './screens/s1a-start'
 import { S1Chat } from './screens/s1b-chat'
@@ -49,7 +50,7 @@ export type AppStart = {
 /** AI와 저장을 연결하기 전이라 답은 예시이고, 새로고침하면 기록이 사라진다. */
 export function FeelLogApp({ start }: { start?: AppStart }) {
   const [records, setRecords] = useState<Conversation[]>(start?.records ?? [])
-  const [screen, setScreen] = useState<ScreenId>(start?.screen ?? 's0')
+  const [screen, setScreen] = useState<ScreenId>(start?.screen ?? 'intro')
   const [memeLevel, setMemeLevel] = useState<MemeLevel>(start?.level ?? homeLevel(start?.records ?? []))
   const [tab, setTab] = useState<HomeTab>(start?.tab ?? 'talks')
   const [noticeSeen, setNoticeSeen] = useState(false)
@@ -189,6 +190,8 @@ export function FeelLogApp({ start }: { start?: AppStart }) {
       )
     }
     switch (screen) {
+      case 'intro':
+        return <Intro onStart={() => show('s0', memeLevel)} />
       case 's0':
         return (
           <S0Home
@@ -272,11 +275,13 @@ export function FeelLogApp({ start }: { start?: AppStart }) {
     <FeelLogContext.Provider value={ctx}>
       <PhoneShell memeLevel={memeLevel}>
         <div inert={helpOpen || deleting !== null} className="flex flex-1 flex-col">
-          <TopBar
-            title={screenInfo[screen].title}
-            onMenu={() => setHelpOpen(true)}
-            onBack={screen === 's3' ? () => show('s2', memeLevel) : undefined}
-          />
+          {screen !== 'intro' && (
+            <TopBar
+              title={screenInfo[screen].title}
+              onMenu={() => setHelpOpen(true)}
+              onBack={screen === 's3' ? () => show('s2', memeLevel) : undefined}
+            />
+          )}
           <div key={screen} className="screen-in flex flex-1 flex-col">
             {renderScreen()}
           </div>

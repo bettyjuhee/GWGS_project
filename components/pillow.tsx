@@ -71,12 +71,15 @@ export function Pillow({
   face = 'listening',
   size = 'md',
   always = false,
+  white = false,
   className,
 }: {
   face?: PillowFace
   size?: keyof typeof widths
   /** 앱 첫 화면처럼 브랜드 자체인 곳은 memeLevel off에서도 보인다. */
   always?: boolean
+  /** 민트 바탕 위에 놓을 때 */
+  white?: boolean
   className?: string
 }) {
   const { memeLevel } = useFeelLog()
@@ -94,7 +97,7 @@ export function Pillow({
       strokeLinejoin="round"
       className={cn('h-auto max-w-full shrink-0 text-foreground', widths[size], className)}
     >
-      <path d={BODY} strokeWidth="3" className={cn(fill, 'stroke-btn-line')} />
+      <path d={BODY} strokeWidth="3" className={cn(white ? 'fill-surface' : fill, 'stroke-btn-line')} />
       {/* 모서리 주름과 박음질 */}
       <path
         d="M26 34Q34 38 38 46M174 34Q166 38 162 46M26 116Q34 112 38 104M174 116Q166 112 162 104"

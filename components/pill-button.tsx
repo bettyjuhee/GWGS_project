@@ -8,7 +8,7 @@ type PillStyle = { variant?: PillVariant; block?: boolean }
 const variantClass: Record<PillVariant, string> = {
   primary: 'bg-action text-foreground hover:bg-action/80',
   outline: 'border border-control bg-surface text-foreground hover:bg-soft',
-  /** 검은 버튼은 전화에만 쓴다. */
+  /** 검은 버튼은 전화와 앱 들어가기의 ‘베개 펴기’에만 쓴다. */
   call: 'bg-call text-call-foreground hover:bg-call/90',
 }
 

@@ -5,6 +5,7 @@ import { memeCopy } from './meme-copy'
 import type { ChatMessage, MemeLevel, ScreenId } from './types'
 
 export const screenInfo: Record<ScreenId, { label: string; title: string; memeLevel: MemeLevel }> = {
+  intro: { label: '앱 들어가기', title: '필로그', memeLevel: 'full' },
   s0: { label: 'S0 첫 화면', title: '필로그', memeLevel: 'full' },
   's1-notice': { label: 'S1-A1 안내문', title: '필로그', memeLevel: 'full' },
   's1-date': { label: 'S1-A2 날짜 칸', title: '필로그', memeLevel: 'full' },

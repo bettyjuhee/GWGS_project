@@ -3,6 +3,7 @@ export type MemeLevel = 'full' | 'off'
 export type PillowFace = 'listening' | 'surprised' | 'yar' | 'neck' | 'reading' | 'drained'
 
 export type ScreenId =
+  | 'intro'
   | 's0'
   | 's1-notice'
   | 's1-date'
