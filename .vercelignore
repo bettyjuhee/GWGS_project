@@ -1,0 +1,14 @@
+# 버셀에 올리지 않을 파일. 이 파일이 있으면 버셀은 .gitignore를 보지 않는다.
+.env
+.env.*
+!.env.example
+*recovery-codes*
+.ai-test
+design-out
+docs
+tests
+node_modules
+.next
+.git
+.vercel
+*.tsbuildinfo

@@ -17,6 +17,9 @@ const tabs: { id: HomeTab; label: string }[] = [
   { id: 'cards', label: '오늘의 한 장' },
 ]
 
+const textButton =
+  'min-h-11 cursor-pointer rounded-button text-sm font-medium text-muted-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground'
+
 function Welcome() {
   const { memeLevel } = useFeelLog()
   return (
@@ -98,6 +101,8 @@ export function S0Home({
   onOpen,
   onDelete,
   onDeleteAll,
+  onGuestbook,
+  onAccount,
 }: {
   /** 최근 대화가 앞에 온다. */
   records: Conversation[]
@@ -107,6 +112,8 @@ export function S0Home({
   onOpen: (record: Conversation) => void
   onDelete: (record: Conversation) => void
   onDeleteAll: () => void
+  onGuestbook: () => void
+  onAccount: () => void
 }) {
   const shown = tab === 'cards' ? records.filter((r) => r.card) : records
 
@@ -150,17 +157,19 @@ export function S0Home({
       </main>
 
       <div className="sticky bottom-0 z-10 flex min-h-20 items-center justify-between bg-background px-4 pt-2 pb-[max(12px,env(safe-area-inset-bottom))]">
-        {records.length > 0 ? (
-          <button
-            type="button"
-            onClick={onDeleteAll}
-            className="min-h-11 cursor-pointer rounded-button text-sm font-medium text-muted-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          >
-            전부 지우기
+        <div className="flex gap-5">
+          <button type="button" onClick={onGuestbook} className={textButton}>
+            방명록
           </button>
-        ) : (
-          <span />
-        )}
+          <button type="button" onClick={onAccount} className={textButton}>
+            내 계정
+          </button>
+          {records.length > 0 && (
+            <button type="button" onClick={onDeleteAll} className={textButton}>
+              전부 지우기
+            </button>
+          )}
+        </div>
         <button
           type="button"
           onClick={onStart}

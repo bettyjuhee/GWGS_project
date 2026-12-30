@@ -4,6 +4,7 @@ export type PillowFace = 'listening' | 'surprised' | 'yar' | 'neck' | 'reading' 
 
 export type ScreenId =
   | 'intro'
+  | 'member'
   | 's0'
   | 's1-notice'
   | 's1-date'

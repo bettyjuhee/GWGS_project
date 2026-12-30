@@ -1,6 +1,7 @@
 import { readCardRequest, writeCard, type CardResult } from '@/lib/ai/card'
 import { readGeminiConfig } from '@/lib/ai/gemini'
 import { fail, toFailure } from '@/lib/ai/http'
+import { requireMember } from '@/lib/member-auth'
 
 export const maxDuration = 60
 
@@ -8,6 +9,10 @@ export const maxDuration = 60
 export async function POST(request: Request) {
   const body = readCardRequest(await request.json().catch(() => null))
   if (!body) return fail('bad-request')
+
+  const member = await requireMember(request).catch(() => 'down' as const)
+  if (member === 'down') return fail('unavailable')
+  if (!member) return fail('login')
 
   const config = readGeminiConfig()
   if (!config) return fail('not-configured')

@@ -15,7 +15,7 @@ export function S1CMaking() {
         full ? '오늘 이야기를 처음부터 다시 읽고 한 장으로 적는 중이에요 . . .' : '한 장으로 적는 중이에요 . . .'
       }
     >
-      <p className="text-base leading-relaxed text-muted-foreground">새로고침하면 쓴 글이 사라져요.</p>
+      <p className="text-base leading-relaxed text-muted-foreground">나갔다 와도 쓴 글은 남아 있어요.</p>
     </StatusMessage>
   )
 }

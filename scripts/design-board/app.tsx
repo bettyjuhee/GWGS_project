@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client'
 import { FeelLogApp } from '@/components/feel-log-app'
-import { screenInfo } from '@/lib/sample-data'
+import { screenInfo } from '@/lib/screen-copy'
 import type { ScreenId } from '@/lib/types'
+import { sampleBackend } from './sample-backend'
 import * as starts from './starts'
 
 /** 주소 끝에 #s1e나 #s2-off를 붙이면 그 화면부터, 아무것도 없으면 처음 쓰는 사람의 첫 화면부터 보여준다. */
@@ -25,4 +26,4 @@ const start =
   (screen in screenInfo ? starts.startOf(screen, key.endsWith('-off') ? 'off' : screenInfo[screen].memeLevel) : undefined)
 
 window.addEventListener('hashchange', () => location.reload())
-createRoot(document.getElementById('root')!).render(<FeelLogApp start={start} />)
+createRoot(document.getElementById('root')!).render(<FeelLogApp start={start} backend={sampleBackend} />)

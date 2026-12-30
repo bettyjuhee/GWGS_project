@@ -1,10 +1,12 @@
 import { classifyFailure, type AiFailure } from './classify-error'
 import { GeminiError } from './gemini'
 
-export type ApiError = AiFailure | 'bad-request'
+/** login: 가입하고 로그인해야 쓸 수 있다 (M1). */
+export type ApiError = AiFailure | 'bad-request' | 'login'
 
 const STATUS: Record<ApiError, number> = {
   'bad-request': 400,
+  login: 401,
   blocked: 422,
   limit: 429,
   unavailable: 502,

@@ -17,7 +17,7 @@ const copy: Record<Trouble, { title: string; reason: string }> = {
   },
   offline: {
     title: '쓴 글은 그대로 두었어요',
-    reason: '지금은 연결이 잘되지 않아요. 인터넷을 확인하고 다시 보내 주세요.',
+    reason: '지금은 답을 받아오지 못했어요. 인터넷이 연결되어 있다면 잠시 뒤에 다시 보내 주세요.',
   },
   card: { title: '지금은 한 장을 만들지 못했어요', reason: '나눈 이야기는 그대로 있어요. 잠시 뒤에 다시 만들어 주세요.' },
 }

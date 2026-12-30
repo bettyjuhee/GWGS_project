@@ -1,9 +1,14 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { POST } from '@/app/api/card/route'
-import { CARD_SCHEMA, toCardRequest } from '@/lib/ai/card'
+import { CARD_SCHEMA } from '@/lib/ai/card'
+import { toCardRequest } from '@/lib/ai/request'
 import { buildCardPrompt } from '@/lib/ai/card-prompt'
 import { DEFAULT_CLOSING } from '@/lib/closing'
 import { createConversation } from '@/lib/conversation'
+
+/** 가입한 회원이 보낸 것으로 본다. */
+const auth = vi.hoisted(() => vi.fn(async (): Promise<object | null> => ({ id: '1' })))
+vi.mock('@/lib/member-auth', () => ({ requireMember: auth }))
 
 const answer = {
   whatHappened: '혼자 발표했어요.',
@@ -159,4 +164,10 @@ test('저장된 대화로 요청을 만든다', () => {
     safety: 'not-needed',
     hardTalk: true,
   })
+})
+
+test('로그인하지 않으면 AI를 부르지 않는다 (M1)', async () => {
+  auth.mockResolvedValueOnce(null)
+  expect((await post(talk)).status).toBe(401)
+  expect(google).not.toHaveBeenCalled()
 })

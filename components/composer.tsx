@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, type ReactNode } from 'react'
+import { MAX_TEXT } from '@/lib/ai/request'
 import { PillButton } from './pill-button'
 
 export type ComposerAction = {
@@ -8,6 +9,7 @@ export type ComposerAction = {
   onClick: () => void
   variant?: 'primary' | 'outline'
   needsText?: boolean
+  disabled?: boolean
 }
 
 export function Composer({
@@ -36,6 +38,7 @@ export function Composer({
       <textarea
         id={id}
         rows={2}
+        maxLength={MAX_TEXT}
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
@@ -47,7 +50,7 @@ export function Composer({
             key={a.label}
             variant={a.variant ?? 'primary'}
             onClick={a.onClick}
-            disabled={a.needsText && empty}
+            disabled={a.disabled || (a.needsText && empty)}
           >
             {a.label}
           </PillButton>

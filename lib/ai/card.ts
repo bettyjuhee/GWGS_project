@@ -1,20 +1,14 @@
 import { DEFAULT_CLOSING } from '../closing'
-import type { Conversation, DayCard } from '../conversation'
-import { isHardTalk } from '../apply-reply'
+import type { DayCard } from '../conversation'
 import { buildCardPrompt } from './card-prompt'
-import { readState, readTurns, toInput, toTurns, type ChatRequest } from './chat'
+import { readState, readTurns, toInput } from './chat'
 import { findSong, type SongPick } from './find-song'
 import { generateJson, GeminiError, type GeminiConfig } from './gemini'
 import { line, toObject } from './parse-reply'
-
-export type CardRequest = Omit<ChatRequest, 'asked'> & { hardTalk: boolean }
+import type { CardRequest } from './request'
 
 /** closing은 자살이나 자해 이야기를 나눈 날에만 있다 (D1). */
 export type CardResult = { card: DayCard; closing: string | null }
-
-export function toCardRequest(c: Conversation): CardRequest {
-  return { turns: toTurns(c), memeLevel: c.memeLevel, safety: c.safety, hardTalk: isHardTalk(c) }
-}
 
 /** 모양이 틀리거나, 아직 안전을 확인하지 못한 대화면 null (D3) */
 export function readCardRequest(value: unknown): CardRequest | null {

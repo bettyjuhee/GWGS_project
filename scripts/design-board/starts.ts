@@ -1,37 +1,27 @@
 import type { AppStart } from '@/components/feel-log-app'
 import { greet } from '@/lib/greeting'
-import { conversation, dangerTalk, drainedDraft, hardTalk, safeTalk, sampleRecords } from '@/lib/sample-data'
-import type { SampleTalk } from '@/lib/sample-reply'
 import type { MemeLevel, ScreenId } from '@/lib/types'
+import { dangerTalk, drainedDraft, hardTalk, safeTalk, sampleRecords, teamTalk, toTalk } from './sample-data'
 
 export type Start = AppStart
 
 const [team, career, , hard] = sampleRecords
-const talk = (level: MemeLevel, messages = conversation, risk: Partial<SampleTalk> = {}): SampleTalk => ({
-  id: 'sample-talk',
-  level,
-  hard: false,
-  danger: false,
-  messages,
-  ...risk,
-})
-
 /** 화면마다 시안에 띄울 처음 상태 */
 export function startOf(screen: ScreenId, level: MemeLevel): AppStart {
-  const base: AppStart = { screen, level, talk: talk(level) }
+  const base: AppStart = { screen, level, talk: { ...toTalk(teamTalk), memeLevel: level } }
   switch (screen) {
     case 's0':
     case 's1-date':
       return { ...base, records: level === 'off' ? sampleRecords.slice(1) : sampleRecords }
     case 's1d':
     case 's1d-offline':
-      return { ...base, draft: drainedDraft, talk: talk(level, conversation.slice(0, -1)) }
+      return { ...base, draft: drainedDraft, talk: { ...toTalk(teamTalk.slice(0, -1)), memeLevel: level } }
     case 's1e':
-      return { ...base, talk: talk('off', hardTalk, { hard: true }) }
+      return { ...base, talk: toTalk(hardTalk) }
     case 's1f':
-      return { ...base, talk: talk('off', dangerTalk, { hard: true, danger: true }) }
+      return { ...base, talk: toTalk(dangerTalk) }
     case 's1f-safe':
-      return { ...base, talk: talk('off', safeTalk, { hard: true }) }
+      return { ...base, talk: toTalk(safeTalk) }
     case 's2':
     case 's3':
       return { ...base, records: [level === 'off' ? career : team] }
@@ -73,10 +63,7 @@ export const longTalk: AppStart = {
   screen: 's1b',
   level: 'full',
   draft: longText.repeat(4),
-  talk: talk(
-    'full',
-    Array.from({ length: 6 }, (_, i) => conversation.map((m) => ({ ...m, id: `${i}-${m.id}` }))).flat(),
-  ),
+  talk: toTalk(Array.from({ length: 6 }, (_, i) => teamTalk.map((t) => ({ ...t, id: `${i}-${t.id}` }))).flat()),
 }
 export const manyRecords: AppStart = {
   screen: 's0',
@@ -85,5 +72,5 @@ export const manyRecords: AppStart = {
 export const hardTrouble = (screen: ScreenId): AppStart => ({
   ...startOf(screen, 'off'),
   draft: '계속 잠이 안 와요',
-  talk: talk('off', hardTalk, { hard: true }),
+  talk: toTalk(hardTalk),
 })

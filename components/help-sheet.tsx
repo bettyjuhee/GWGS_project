@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { X } from 'lucide-react'
-import { notice } from '@/lib/sample-data'
+import { notice } from '@/lib/screen-copy'
 import { CallLink } from './contact-link'
 import { PillButton } from './pill-button'
 import { useDialog } from './use-dialog'

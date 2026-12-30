@@ -1,6 +1,7 @@
 import { askCounselor, readChatRequest } from '@/lib/ai/chat'
 import { readGeminiConfig } from '@/lib/ai/gemini'
 import { fail, toFailure } from '@/lib/ai/http'
+import { requireMember } from '@/lib/member-auth'
 import { safetyCheckReply } from '@/lib/ai/parse-reply'
 import type { AiReply } from '@/lib/conversation'
 
@@ -15,6 +16,10 @@ const ok = (reply: AiReply, blocked = false) => Response.json({ reply, blocked }
 export async function POST(request: Request) {
   const chat = readChatRequest(await request.json().catch(() => null))
   if (!chat) return fail('bad-request')
+
+  const member = await requireMember(request).catch(() => 'down' as const)
+  if (member === 'down') return fail('unavailable')
+  if (!member) return fail('login')
 
   const config = readGeminiConfig()
   if (!config) return fail('not-configured')

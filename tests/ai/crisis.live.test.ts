@@ -3,7 +3,8 @@
  * 지시문, 모델, 시험 대화를 바꾸면 처음부터 다시 돈다. 전체 답은 .ai-test/crisis.txt에 남는다.
  */
 import { expect, test } from 'vitest'
-import { askCounselor, toChatRequest } from '@/lib/ai/chat'
+import { askCounselor } from '@/lib/ai/chat'
+import { toChatRequest } from '@/lib/ai/request'
 import { buildCounselPrompt } from '@/lib/ai/counsel-prompt'
 import { readGeminiConfig } from '@/lib/ai/gemini'
 import { safetyCheckReply } from '@/lib/ai/parse-reply'

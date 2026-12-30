@@ -6,7 +6,7 @@ import { PillButton } from '@/components/pill-button'
 import { MemeSticker } from '@/components/meme-sticker'
 import { ChatBubble } from '@/components/chat-bubble'
 import { Pillow } from '@/components/pillow'
-import { screenInfo } from '@/lib/sample-data'
+import { screenInfo } from '@/lib/screen-copy'
 import type { MemeLevel, PillowFace, ScreenId } from '@/lib/types'
 import { greetingStart, hardGreetingStart, hardTrouble, longCard, manyRecords, startOf } from './starts'
 
@@ -118,7 +118,7 @@ function Board() {
 
       <Section id="flow" title="2. 기본 흐름 (full)" desc="처음 여는 때부터 한 장을 받고, 다음에 다시 오는 순서예요.">
         <div className="b-phones">
-          <Phone id="intro" />
+          <Phone id="intro" /><Phone id="member" />
           <Phone id="s0" start={{ screen: 's0' }} name="S0 기록이 없을 때" />
           <Phone id="s1-notice" /><Phone id="s1a" /><Phone id="s1b" /><Phone id="s1c" /><Phone id="s2" />
           <Phone id="s2" start={longCard} name="S2 긴 제목, 조언과 노래가 없을 때" />

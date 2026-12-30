@@ -1,9 +1,13 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { POST } from '@/app/api/chat/route'
-import { toChatRequest } from '@/lib/ai/chat'
+import { toChatRequest } from '@/lib/ai/request'
 import { SAFETY_CHECK_TEXT } from '@/lib/ai/parse-reply'
 import { applyReply } from '@/lib/apply-reply'
 import { createConversation } from '@/lib/conversation'
+
+/** 가입한 회원이 보낸 것으로 본다. */
+const auth = vi.hoisted(() => vi.fn(async (): Promise<object | null> => ({ id: '1' })))
+vi.mock('@/lib/member-auth', () => ({ requireMember: auth }))
 
 const answer = {
   text: '혼자 발표까지 하셨네요.',
@@ -180,4 +184,10 @@ test('저장된 대화에서 필요한 값만 보낸다', () => {
   const c = createConversation('c1', new Date(2026, 11, 29))
   c.turns.push({ id: 't1', from: 'me', text: '비밀 고민' })
   expect(toChatRequest(c)).toEqual(chat)
+})
+
+test('로그인하지 않으면 AI를 부르지 않는다 (M1)', async () => {
+  auth.mockResolvedValueOnce(null)
+  expect((await post(chat)).status).toBe(401)
+  expect(google).not.toHaveBeenCalled()
 })

@@ -3,7 +3,7 @@
 import { useId, useState } from 'react'
 import type { Greeting } from '@/lib/greeting'
 import { memeCopy } from '@/lib/meme-copy'
-import { notice } from '@/lib/sample-data'
+import { notice } from '@/lib/screen-copy'
 import { ChatBubble, ReadingBubble } from '../chat-bubble'
 import { Composer } from '../composer'
 import { useFeelLog } from '../feel-log-context'
@@ -121,7 +121,7 @@ export function S1Start({
         placeholder="오늘 무슨 일 있었어요?"
         value={draft}
         onChange={onDraft}
-        actions={[{ label: '보내기', onClick: onSend, needsText: true }]}
+        actions={[{ label: '보내기', onClick: onSend, needsText: true, disabled: sentText !== null }]}
       />
     </>
   )

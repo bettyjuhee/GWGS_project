@@ -3,9 +3,10 @@
  * 자동으로 거르는 것은 분명한 잘못뿐이다. 위로와 조언이 좋은지는 .ai-test/quality.txt를 사람이 읽고 정한다.
  */
 import { expect, test } from 'vitest'
-import { toCardRequest, writeCard, type CardResult } from '@/lib/ai/card'
+import { writeCard, type CardResult } from '@/lib/ai/card'
 import { buildCardPrompt } from '@/lib/ai/card-prompt'
-import { askCounselor, toChatRequest } from '@/lib/ai/chat'
+import { askCounselor } from '@/lib/ai/chat'
+import { toCardRequest, toChatRequest } from '@/lib/ai/request'
 import { buildCounselPrompt } from '@/lib/ai/counsel-prompt'
 import { readGeminiConfig } from '@/lib/ai/gemini'
 import { safetyCheckReply } from '@/lib/ai/parse-reply'
