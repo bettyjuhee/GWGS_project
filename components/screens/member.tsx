@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useId, useState, type ComponentProps, type ReactNode } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import type { CallAccount } from '@/lib/backend'
 import {
   cleanEmail,
@@ -35,25 +36,48 @@ const LOAD_FAILED = '상담 기록을 불러오지 못했어요. 잠시 뒤에 �
 const textButton =
   'min-h-11 cursor-pointer rounded-button text-sm font-medium text-muted-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground'
 
-function Field({ label, hint, ...props }: { label: string; hint?: string } & ComponentProps<'input'>) {
+type FieldProps = { label: string; hint?: string } & ComponentProps<'input'>
+
+function Field({ label, hint, className = '', children, ...props }: FieldProps) {
   const id = useId()
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-base font-bold leading-relaxed text-foreground">
         {label}
       </label>
-      <input
-        id={id}
-        aria-describedby={hint && `${id}-hint`}
-        className="min-h-13 w-full rounded-button border border-control bg-soft px-4 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-        {...props}
-      />
+      <div className="relative">
+        <input
+          id={id}
+          aria-describedby={hint && `${id}-hint`}
+          className={`min-h-13 w-full rounded-button border border-control bg-soft px-4 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${className}`}
+          {...props}
+        />
+        {children}
+      </div>
       {hint && (
         <p id={`${id}-hint`} className="text-sm leading-normal text-muted-foreground">
           {hint}
         </p>
       )}
     </div>
+  )
+}
+
+/** 처음에는 ●로 가리고, 눈 모양을 누르면 글자를 보여준다. 앱 글꼴은 점이 작아 가릴 때만 글꼴을 바꾼다. 엣지가 스스로 넣는 눈 모양은 겹치지 않게 숨긴다. */
+function PasswordField(props: FieldProps) {
+  const [shown, setShown] = useState(false)
+  const Icon = shown ? EyeOff : Eye
+  return (
+    <Field {...props} type={shown ? 'text' : 'password'} autoCapitalize="none" spellCheck={false} className={`pr-14 [&::-ms-reveal]:hidden ${shown ? "" : "[font-family:Verdana,sans-serif]"}`}>
+      <button
+        type="button"
+        aria-label={shown ? '비밀번호 숨기기' : '비밀번호 보기'}
+        onClick={() => setShown(!shown)}
+        className="absolute inset-y-0 right-1 my-auto flex size-11 cursor-pointer items-center justify-center rounded-button text-muted-foreground focus-visible:outline-2 focus-visible:outline-foreground"
+      >
+        <Icon className="size-5" aria-hidden="true" />
+      </button>
+    </Field>
   )
 }
 
@@ -315,10 +339,10 @@ export function MemberScreen({
         )}
         {mode === 'reset' && codeField}
         {mode !== 'forgot' && (
-          <Field
+          <PasswordField
+            key={mode}
             label={mode === 'reset' ? '새 비밀번호' : '비밀번호'}
             hint={mode === 'login' ? undefined : `${MIN_PASSWORD}자 이상`}
-            type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
