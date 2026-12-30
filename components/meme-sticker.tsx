@@ -21,7 +21,7 @@ export function MemeSticker({
   if (memeLevel !== 'full') return null
 
   const base = cn(
-    'sticker-in inline-block -rotate-2 rounded-[8px] bg-sticker px-3 py-1.5 text-base font-bold leading-snug text-foreground',
+    'sticker-in inline-block -rotate-2 rounded-sticker bg-sticker px-3 py-1.5 text-base font-bold leading-snug text-foreground',
     dashed && 'border-2 border-dashed border-foreground/40',
     className,
   )

@@ -17,6 +17,7 @@
   --color-soft: var(--fl-soft);
   --color-sticker: var(--fl-sticker);
   --color-btn-line: var(--fl-btn-line);
+  --color-control: var(--fl-control);
   --color-divider: var(--fl-divider);
   --color-pillow: var(--fl-pillow);
   --color-drained: var(--fl-drained);
@@ -35,7 +36,7 @@
   --color-accent: var(--fl-sticker);
   --color-accent-foreground: var(--fl-ink);
   --color-border: var(--fl-divider);
-  --color-input: var(--fl-btn-line);
+  --color-input: var(--fl-control);
   --color-ring: var(--fl-ink-soft);
 
   --radius-button: 12px;
@@ -58,6 +59,7 @@
   --fl-soft: #f1fbf7;
   --fl-sticker: #ffefa6;
   --fl-btn-line: #7ccdb2;
+  --fl-control: #3f957a;
   --fl-divider: #d3ebe2;
   --fl-pillow: #c3efdf;
   --fl-drained: #e5e7ea;
@@ -73,6 +75,7 @@
   --fl-action: #d1d6dc;
   --fl-soft: #f3f4f6;
   --fl-btn-line: #b1b8c0;
+  --fl-control: #7f8893;
   --fl-divider: #e5e7ea;
 }
 
@@ -86,7 +89,7 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 

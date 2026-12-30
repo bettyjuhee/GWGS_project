@@ -35,7 +35,7 @@ export function Composer({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-12 w-full resize-none rounded-button border border-divider bg-soft px-4 py-3 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-btn-line"
+        className="max-h-40 min-h-12 w-full resize-none rounded-button border border-control field-sizing-content bg-soft px-4 py-3 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground focus-visible:outline-solid"
       />
       <div className="flex flex-wrap justify-end gap-2">
         {actions.map((a) => (
